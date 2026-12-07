@@ -34,6 +34,7 @@ jobs:
             --exclude '.github' \
             --exclude '.claude' \
             --exclude 'CLAUDE.md' \
+            --exclude 'docs' \
             ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/srv/sites/trif/trif.rs/
 
       - name: Javi pretrazivacima (IndexNow)

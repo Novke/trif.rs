@@ -20,3 +20,8 @@ robots) uvek idu na `https://3f.solutions/`. Poddomeni `novica.trif.rs`, `bosko.
 - `<ključ>.txt` u korenu je IndexNow ključ: korak u `deploy.yml` posle svakog deploy-a javlja Bing-u i Yandex-u da su `/` i `/sr/` promenjeni. Ključ u fajlu i u koraku mora biti isti.
 - `llms.txt`: kratak opis firme za AI pretrage; usluge i linkovi u njemu prate sajt.
 - H1 na obe strane je kicker sa oblastima („Software · Design · Copywriting“), a slogan „Fast. Flexible. Fantastic.“ je `<p class="hero-title">`.
+- Telefon (+381 65 354 7340) i grad (Beograd) su u futeru i u JSON-LD obe strane, isti kao u Google Business Profile-u. Menjaju se zajedno.
+
+## Specifikacije
+
+`docs/` se ne objavljuje (isključen u `deploy.yml`). `docs/specs/2026-12-07-strane-usluga.md`: strane usluga i primeri radova (sledeći SEO korak).
