@@ -3,20 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <script>
-        /* Posetioci iz Srbije (vremenska zona Beograda ili srpski kao prvi jezik pregledača) dobijaju /sr/.
-           Izbor jezika iz prekidača se pamti u localStorage '3f-lang' i ima prednost. */
+        /* Engleski je podrazumevan za sve posetioce. Na /sr/ se ide samo ako je posetilac ranije
+           izabrao srpski u prekidaču jezika (pamti se u localStorage '3f-lang'). */
         (function () {
             try {
-                var p = localStorage.getItem('3f-lang');
-                if (p === 'en') return;
-                var sr = p === 'sr';
-                if (!sr) {
-                    var tz = '';
-                    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-                    var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-                    sr = tz === 'Europe/Belgrade' || /^sr\b/i.test(l);
-                }
-                if (sr) location.replace('sr/' + location.hash);
+                if (localStorage.getItem('3f-lang') === 'sr') location.replace('sr/' + location.hash);
             } catch (e) {}
         })();
     </script>

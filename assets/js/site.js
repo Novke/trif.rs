@@ -117,7 +117,7 @@
         });
     });
 
-    /* ---------- jezik: izbor iz prekidača se pamti i ima prednost nad automatskim (vidi <head> u index.html) ---------- */
+    /* ---------- jezik: izbor iz prekidača se pamti; zapamćen srpski vodi sa / na /sr/ (vidi <head> u index.html) ---------- */
     $$('[data-lang]').forEach(function (a) {
         a.addEventListener('click', function () {
             try { localStorage.setItem('3f-lang', a.getAttribute('data-lang')); } catch (e) {}
