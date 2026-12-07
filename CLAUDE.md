@@ -12,3 +12,11 @@ robots) uvek idu na `https://3f.solutions/`. Poddomeni `novica.trif.rs`, `bosko.
 - **Svaka izmena markup-a ide u oba fajla.** Struktura, klase i `id`-jevi sekcija (`#usluge`, `#tim`, `#kontakt`...) su isti u obe verzije, razlikuje se samo tekst.
 - Automatski izbor: inline skripta na vrhu `<head>` u `index.html` šalje na `sr/` (uz isti `#hash`) posetioce čija je vremenska zona `Europe/Belgrade` ili kojima je srpski prvi jezik pregledača. Prekidač EN/SR (nav, meni, futer; `data-lang`) pamti izbor u `localStorage['3f-lang']`, a zapamćen izbor ima prednost. `sr/` nikad ne preusmerava.
 - Novi HTML fajl u novom folderu: dodaj ga u `sed` za cache-bust u `deploy.yml`.
+
+## SEO fajlovi (ne brisati)
+
+- `favicon.ico`, `resources/icon*.png|svg`, `resources/apple-touch-icon.png` i `site.webmanifest`: kvadratne ikonice (Google u pretrazi traži kvadratnu, bar 48 px).
+- `resources/og.png` (engleski) i `resources/og-sr.png` (srpski): slike 1200×630 za deljenje linka.
+- `<ključ>.txt` u korenu je IndexNow ključ: korak u `deploy.yml` posle svakog deploy-a javlja Bing-u i Yandex-u da su `/` i `/sr/` promenjeni. Ključ u fajlu i u koraku mora biti isti.
+- `llms.txt`: kratak opis firme za AI pretrage; usluge i linkovi u njemu prate sajt.
+- H1 na obe strane je kicker sa oblastima („Software · Design · Copywriting“), a slogan „Fast. Flexible. Fantastic.“ je `<p class="hero-title">`.

@@ -1,0 +1,27 @@
+# 3F Solutions
+
+> 3F Solutions ("Fast. Flexible. Fantastic.") is a small team from Serbia that builds software, does design and writes copy. Each area has its own lead; the client gets one contact and one deadline. Works with clients in Serbia and across Europe, in English and Serbian.
+
+## Services
+
+- Software (led by Novica Trifković): web applications, custom software, backend development (Java, Spring Boot, Python, REST APIs), frontend (Angular, TypeScript), AI integrations (LLMs, Claude, OpenAI, MCP servers), DevOps and cloud (Docker, CI/CD, AWS, Google Cloud), process automation, architecture consulting.
+- Design (led by Boško Kosić): UI/UX design, logo and branding, motion design and animation, video editing and color grading, social media visuals.
+- Copywriting (led by Steva): sales and e-commerce copy, email marketing sequences and newsletters, offer creation and pricing, revenue strategy (funnels, upsells).
+
+## Typical projects
+
+- Complete web application: UI/UX design, full-stack development, sales copy.
+- Website: design and branding, frontend implementation and deployment.
+- Marketing campaign: copywriting strategy, visuals and animation.
+
+## Links
+
+- [Website (English)](https://3f.solutions/)
+- [Website (Serbian)](https://3f.solutions/sr/)
+- [LinkedIn](https://www.linkedin.com/company/solutionsby3f/)
+- [Novica Trifković](https://novica.trif.rs)
+- [Boško Kosić](https://bosko.trif.rs)
+
+## Contact
+
+Email: novicatrifkovic@gmail.com
