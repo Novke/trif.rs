@@ -34,7 +34,15 @@ jobs:
             --exclude '.github' \
             --exclude '.claude' \
             --exclude 'CLAUDE.md' \
+            --exclude 'docs' \
             ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/srv/sites/trif/trif.rs/
+
+      - name: Javi pretrazivacima (IndexNow)
+        continue-on-error: true
+        run: |
+          curl -sS -o /dev/null -w 'IndexNow: %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d '{"host":"3f.solutions","key":"6f062c6af4d232e0b66f92204025d844","keyLocation":"https://3f.solutions/6f062c6af4d232e0b66f92204025d844.txt","urlList":["https://3f.solutions/","https://3f.solutions/sr/"]}'
 
       - name: Cleanup SSH Key
         if: always()
