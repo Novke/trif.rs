@@ -328,30 +328,53 @@
         lock = true;
         html.style.overflow = 'hidden';
         box.classList.add('is-on');
-        /* rasturena kocka: sva tri lica odjednom uleću iz tri pravca i zaključaju se */
+        /* 3F -> kocka: tri ravna F-a izrone u red (3F), zatim se svako okrene i savije u svoje lice kocke
+           dok se iscrtava žičani kostur; lica se zaključaju (trzaj + blesak), odsjaj, pa brz odlazak u nav */
         var MATS = [[329.09, 190, -329.09, 190, 500, 120], [-329.09, 190, 0, -380, 829.09, 690], [0, -380, 329.09, 190, 170.91, 690]];
-        var CX = 500, CY = 496, DIRS = [[0, -1], [0.866, 0.5], [-0.866, 0.5]];
+        var FC = [[500, 310], [664.5, 595], [335.5, 595]], ROW = [[500, 500], [790, 500], [210, 500]], S0 = 230;
         function cl(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
         function eOut(t) { return 1 - Math.pow(1 - t, 3); }
-        function eBack(t) { var c = 1.25; t -= 1; return 1 + (c + 1) * t * t * t + c * t * t; }
-        var faces = $$('.f', mark), t0 = performance.now(), DUR = 1000, GAP = 0, LAST = DUR;
+        function eInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        /* polarna dekompozicija M = R(θ)·S, da se F okreće i savija bez urušavanja u liniju */
+        var POL = MATS.map(function (m) {
+            var th = Math.atan2(m[1] - m[2], m[0] + m[3]), c = Math.cos(th), sn = Math.sin(th);
+            return { th: th, s: [c * m[0] + sn * m[1], c * m[2] + sn * m[3], -sn * m[0] + c * m[1], -sn * m[2] + c * m[3]] };
+        });
+        var faces = $$('.f', mark), wy = $$('.wire .y', mark), wx = $$('.wire .x', mark), wire = $('.wire', mark);
+        var t0 = performance.now(), RISE = 520, RG = 90, F0 = 820, GAP = 80, DUR = 1050, LAND = F0 + 2 * GAP + DUR;
         function step(now) {
             if (done) return;
             var t = now - t0;
+            wy.forEach(function (p) { p.style.strokeDashoffset = 1 - eOut(cl((t - 640) / 520)); });
+            wx.forEach(function (p, i) { p.style.strokeDashoffset = 1 - eOut(cl((t - 900 - (i % 2) * 70) / 620)); });
+            wire.style.opacity = 0.55 * (1 - cl((t - LAND + 300) / 360));
+            var k = cl((t - LAND + 30) / 340), g = 1 + 0.045 * Math.sin(k * Math.PI) * (1 - k);
             faces.forEach(function (f, i) {
-                var u = cl((t - i * GAP) / DUR), m = MATS[i], d = DIRS[i];
-                var dist = 230 * (1 - eBack(u)), rot = -24 * (1 - eOut(u)), sc = 0.78 + 0.22 * eOut(u);
-                f.setAttribute('transform', 'rotate(' + rot + ' ' + CX + ' ' + CY + ') translate(' + d[0] * dist + ',' + d[1] * dist + ') ' +
-                    'translate(' + CX + ',' + CY + ') scale(' + sc + ') translate(' + -CX + ',' + -CY + ') matrix(' + m.join(',') + ')');
-                f.style.opacity = cl(t / 160);
+                var r = eOut(cl((t - i * RG) / RISE)), u = cl((t - F0 - i * GAP) / DUR), e = eInOut(u), P = POL[i], m;
+                if (u >= 1) m = MATS[i].slice();
+                else {
+                    var ph = P.th * e, c = Math.cos(ph), sn = Math.sin(ph), sc = S0 * (0.88 + 0.12 * r);
+                    var s00 = lerp(sc, P.s[0], e), s01 = lerp(0, P.s[1], e), s10 = lerp(0, P.s[2], e), s11 = lerp(sc, P.s[3], e);
+                    var A = c * s00 - sn * s10, C = c * s01 - sn * s11, B = sn * s00 + c * s10, D = sn * s01 + c * s11;
+                    var cx = lerp(ROW[i][0], FC[i][0], e), cy = lerp(ROW[i][1] + 70 * (1 - r), FC[i][1], e);
+                    m = [A, B, C, D, cx - (A + C) / 2, cy - (B + D) / 2];
+                }
+                f.setAttribute('transform', 'translate(500,500) scale(' + g + ') translate(-500,-500) matrix(' + m.join(',') + ')');
+                f.style.opacity = r;
             });
-            if (t < LAST + 40) requestAnimationFrame(step);
+            if (t < LAND + 380) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
+        anims.push(mark.animate([
+            { filter: 'drop-shadow(0 0 0 rgba(17,206,206,0))' },
+            { filter: 'drop-shadow(0 0 26px rgba(17,206,206,.75))', offset: 0.25 },
+            { filter: 'drop-shadow(0 0 0 rgba(17,206,206,0))' }
+        ], { duration: 760, delay: LAND - 40, easing: 'ease-out' }));
         anims.push($('.sweep', mark).animate([{ transform: 'translateX(0)' }, { transform: 'translateX(1150px)' }],
-            { duration: 720, delay: LAST - 120, easing: 'cubic-bezier(.55,0,.3,1)', fill: 'forwards' }));
+            { duration: 580, delay: LAND + 20, easing: 'cubic-bezier(.55,0,.3,1)', fill: 'forwards' }));
 
-        timers.push(setTimeout(fly, LAST + 380));
+        timers.push(setTimeout(fly, LAND + 440));
 
         function fly() {
             if (done) return;
@@ -363,12 +386,12 @@
             anims.push(mark.animate([
                 { transform: 'translate(0,0) scale(1)' },
                 { transform: 'translate(' + (target.left - r.left) + 'px,' + (target.top - r.top) + 'px) scale(' + s + ')' }
-            ], { duration: 720, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }));
+            ], { duration: 460, easing: 'cubic-bezier(.6,0,.12,1)', fill: 'forwards' }));
             anims.push(bg.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 100% 0)' }],
-                { duration: 760, delay: 60, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }));
+                { duration: 500, easing: 'cubic-bezier(.6,0,.15,1)', fill: 'forwards' }));
             startField();
-            timers.push(setTimeout(ready, 260));
-            timers.push(setTimeout(finish, 760));
+            timers.push(setTimeout(ready, 120));
+            timers.push(setTimeout(finish, 500));
         }
 
         function finish() {

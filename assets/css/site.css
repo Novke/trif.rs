@@ -166,6 +166,7 @@ main, .footer { position: relative; z-index: 2; }
     overflow: visible;
 }
 .intro-mark .f { fill: var(--cyan); opacity: 0; }
+.intro-mark .wire path { fill: none; stroke: var(--cyan); stroke-width: 1.4px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .intro-skip {
     position: absolute;
     left: 50%;
