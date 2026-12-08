@@ -328,46 +328,30 @@
         lock = true;
         html.style.overflow = 'hidden';
         box.classList.add('is-on');
-        /* jedan F se pojavi, pa se rascepi na tri koja se slože u kocku (F na treću) */
+        /* rasturena kocka: sva tri lica odjednom uleću iz tri pravca i zaključaju se */
         var MATS = [[329.09, 190, -329.09, 190, 500, 120], [-329.09, 190, 0, -380, 829.09, 690], [0, -380, 329.09, 190, 170.91, 690]];
-        var S = 470, FLAT = { th: 0, sx: S, sy: S, k: 0, cx: 500, cy: 496 };
-        var START = { th: -0.2, sx: S * 0.6, sy: S * 0.6, k: 0, cx: 500, cy: 545 };
-        var END = MATS.map(function (m) {
-            var sx = Math.hypot(m[0], m[1]);
-            return { th: Math.atan2(m[1], m[0]), sx: sx, sy: (m[0] * m[3] - m[1] * m[2]) / sx, k: (m[0] * m[2] + m[1] * m[3]) / sx,
-                cx: m[4] + (m[0] + m[2]) / 2, cy: m[5] + (m[1] + m[3]) / 2 };
-        });
-        function lerp(p, q, t) { var o = {}; for (var k in p) o[k] = p[k] + (q[k] - p[k]) * t; return o; }
+        var CX = 500, CY = 496, DIRS = [[0, -1], [0.866, 0.5], [-0.866, 0.5]];
         function cl(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
-        function eOut(t) { return 1 - Math.pow(1 - t, 4); }
-        function eIO(t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
-        function mtx(p) {
-            var co = Math.cos(p.th), si = Math.sin(p.th);
-            var a = co * p.sx, b = si * p.sx, c = co * p.k - si * p.sy, d = si * p.k + co * p.sy;
-            return 'matrix(' + [a, b, c, d, p.cx - (a + c) / 2, p.cy - (b + d) / 2].join(',') + ')';
-        }
-        var faces = $$('.f', mark), t0 = performance.now(), FOLD = 640, DUR = 900;
+        function eOut(t) { return 1 - Math.pow(1 - t, 3); }
+        function eBack(t) { var c = 1.25; t -= 1; return 1 + (c + 1) * t * t * t + c * t * t; }
+        var faces = $$('.f', mark), t0 = performance.now(), DUR = 1000, GAP = 0, LAST = DUR;
         function step(now) {
             if (done) return;
             var t = now - t0;
             faces.forEach(function (f, i) {
-                var u = cl((t - FOLD - i * 80) / DUR), p;
-                if (u > 0) {
-                    var e = eIO(u), q = END[i], push = 90 * Math.sin(Math.PI * e);
-                    p = lerp(FLAT, q, e);
-                    var dx = q.cx - 500, dy = q.cy - 496, l = Math.hypot(dx, dy);
-                    p.cx += dx / l * push; p.cy += dy / l * push;
-                } else p = lerp(START, FLAT, eOut(cl(t / 520)));
-                f.setAttribute('transform', mtx(p));
-                f.style.opacity = cl(t / 260);
+                var u = cl((t - i * GAP) / DUR), m = MATS[i], d = DIRS[i];
+                var dist = 230 * (1 - eBack(u)), rot = -24 * (1 - eOut(u)), sc = 0.78 + 0.22 * eOut(u);
+                f.setAttribute('transform', 'rotate(' + rot + ' ' + CX + ' ' + CY + ') translate(' + d[0] * dist + ',' + d[1] * dist + ') ' +
+                    'translate(' + CX + ',' + CY + ') scale(' + sc + ') translate(' + -CX + ',' + -CY + ') matrix(' + m.join(',') + ')');
+                f.style.opacity = cl(t / 160);
             });
-            if (t < FOLD + 160 + DUR + 20) requestAnimationFrame(step);
+            if (t < LAST + 40) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
         anims.push($('.sweep', mark).animate([{ transform: 'translateX(0)' }, { transform: 'translateX(1150px)' }],
-            { duration: 720, delay: FOLD + DUR - 40, easing: 'cubic-bezier(.55,0,.3,1)', fill: 'forwards' }));
+            { duration: 720, delay: LAST - 120, easing: 'cubic-bezier(.55,0,.3,1)', fill: 'forwards' }));
 
-        timers.push(setTimeout(fly, FOLD + DUR + 420));
+        timers.push(setTimeout(fly, LAST + 380));
 
         function fly() {
             if (done) return;
