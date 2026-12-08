@@ -245,15 +245,9 @@
 <body>
     <div class="intro" id="intro" aria-hidden="true">
         <div class="intro-bg"></div>
-        <svg class="intro-mark" viewBox="180 135 720 752">
+        <svg class="intro-mark" viewBox="183.9 135 632.2 722.5">
             <defs>
-                <clipPath id="intro-clip">
-                    <rect x="200.34" y="305.69" width="52.36" height="427.75"/>
-                    <rect x="324.26" y="222" width="52.36" height="595.13"/>
-                    <rect x="446.22" y="155.06" width="52.36" height="711.88"/>
-                    <rect x="566.81" y="155.26" width="312.85" height="52.36"/>
-                    <rect x="566.81" y="451.02" width="223.33" height="52.36"/>
-                </clipPath>
+                <clipPath id="intro-clip"><path d="M493.4,397.4 L605.3,332.8 L480.3,260.6 L500.0,249.2 L704.2,367.1 L803.1,310.0 L500.0,135.0 L196.9,310.0 L295.8,367.1 L368.4,325.2Z M592.1,674.8 L717.2,602.6 L717.2,625.4 L513.0,743.3 L513.0,857.5 L816.1,682.5 L816.1,332.5 L717.2,389.6 L717.2,473.4 L592.1,545.6Z M302.5,492.4 L302.5,636.8 L282.8,625.4 L282.8,389.6 L183.9,332.5 L183.9,682.5 L487.0,857.5 L487.0,743.3 L414.4,701.4 L414.4,557.0Z"/></clipPath>
                 <linearGradient id="intro-sweep" x1="0" x2="1" y1="0" y2="0">
                     <stop offset="0" stop-color="#FF3E6C" stop-opacity="0"/>
                     <stop offset=".5" stop-color="#FF3E6C"/>
@@ -261,37 +255,31 @@
                     <stop offset="1" stop-color="#FF3E6C" stop-opacity="0"/>
                 </linearGradient>
             </defs>
-            <rect class="b" x="200.34" y="305.69" width="52.36" height="427.75"/>
-            <rect class="b" x="324.26" y="222" width="52.36" height="595.13"/>
-            <rect class="b" x="446.22" y="155.06" width="52.36" height="711.88"/>
-            <rect class="a" x="566.81" y="155.26" width="312.85" height="52.36"/>
-            <rect class="a" x="566.81" y="451.02" width="223.33" height="52.36"/>
+            <path class="f" d="M.72,.74 L.72,.4 L.34,.4 L.34,.34 L.9605,.34 L.9605,.0395 L.0395,.0395 L.0395,.9605 L.34,.9605 L.34,.74Z"/>
+            <path class="f" d="M.72,.74 L.72,.4 L.34,.4 L.34,.34 L.9605,.34 L.9605,.0395 L.0395,.0395 L.0395,.9605 L.34,.9605 L.34,.74Z"/>
+            <path class="f" d="M.72,.74 L.72,.4 L.34,.4 L.34,.34 L.9605,.34 L.9605,.0395 L.0395,.0395 L.0395,.9605 L.34,.9605 L.34,.74Z"/>
             <g clip-path="url(#intro-clip)">
-                <rect class="sweep" x="-80" y="135" width="260" height="752" fill="url(#intro-sweep)"/>
+                <g transform="rotate(-30 500 500)"><rect class="sweep" x="-260" y="40" width="300" height="920" fill="url(#intro-sweep)"/></g>
             </g>
         </svg>
         <span class="intro-skip label">Klik za preskok</span>
     </div>
 
     <canvas id="field" aria-hidden="true"></canvas>
-    <svg class="field-fallback" viewBox="180 135 720 752" aria-hidden="true">
-        <rect x="200.34" y="305.69" width="52.36" height="427.75"/>
-        <rect x="324.26" y="222" width="52.36" height="595.13"/>
-        <rect x="446.22" y="155.06" width="52.36" height="711.88"/>
-        <rect x="566.81" y="155.26" width="312.85" height="52.36"/>
-        <rect x="566.81" y="451.02" width="223.33" height="52.36"/>
+    <svg class="field-fallback" viewBox="183.9 135 632.2 722.5" aria-hidden="true">
+        <path class="f f1" d="M493.4,397.4 L605.3,332.8 L480.3,260.6 L500.0,249.2 L704.2,367.1 L803.1,310.0 L500.0,135.0 L196.9,310.0 L295.8,367.1 L368.4,325.2Z"/>
+        <path class="f f2" d="M592.1,674.8 L717.2,602.6 L717.2,625.4 L513.0,743.3 L513.0,857.5 L816.1,682.5 L816.1,332.5 L717.2,389.6 L717.2,473.4 L592.1,545.6Z"/>
+        <path class="f f3" d="M302.5,492.4 L302.5,636.8 L282.8,625.4 L282.8,389.6 L183.9,332.5 L183.9,682.5 L487.0,857.5 L487.0,743.3 L414.4,701.4 L414.4,557.0Z"/>
     </svg>
     <div class="grain" aria-hidden="true"></div>
     <div class="cursor" aria-hidden="true"><span class="cursor-ring"><span class="cursor-label"></span></span><span class="cursor-dot"></span></div>
 
     <header class="nav" id="nav">
         <a class="nav-logo" href="#top" aria-label="3F Solutions, na vrh">
-            <svg viewBox="180 135 720 752" aria-hidden="true">
-                <rect class="b" x="200.34" y="305.69" width="52.36" height="427.75"/>
-                <rect class="b" x="324.26" y="222" width="52.36" height="595.13"/>
-                <rect class="b" x="446.22" y="155.06" width="52.36" height="711.88"/>
-                <rect class="a" x="566.81" y="155.26" width="312.85" height="52.36"/>
-                <rect class="a" x="566.81" y="451.02" width="223.33" height="52.36"/>
+            <svg viewBox="183.9 135 632.2 722.5" aria-hidden="true">
+                <path class="f f1" d="M493.4,397.4 L605.3,332.8 L480.3,260.6 L500.0,249.2 L704.2,367.1 L803.1,310.0 L500.0,135.0 L196.9,310.0 L295.8,367.1 L368.4,325.2Z"/>
+                <path class="f f2" d="M592.1,674.8 L717.2,602.6 L717.2,625.4 L513.0,743.3 L513.0,857.5 L816.1,682.5 L816.1,332.5 L717.2,389.6 L717.2,473.4 L592.1,545.6Z"/>
+                <path class="f f3" d="M302.5,492.4 L302.5,636.8 L282.8,625.4 L282.8,389.6 L183.9,332.5 L183.9,682.5 L487.0,857.5 L487.0,743.3 L414.4,701.4 L414.4,557.0Z"/>
             </svg>
             <span>3F Solutions</span>
         </a>
@@ -535,12 +523,10 @@
 
     <footer class="footer">
         <a class="footer-mark" href="#top" aria-label="3F Solutions, na vrh" data-reveal>
-            <svg viewBox="180 135 720 752" aria-hidden="true">
-                <rect class="b" x="200.34" y="305.69" width="52.36" height="427.75"/>
-                <rect class="b" x="324.26" y="222" width="52.36" height="595.13"/>
-                <rect class="b" x="446.22" y="155.06" width="52.36" height="711.88"/>
-                <rect class="a" x="566.81" y="155.26" width="312.85" height="52.36"/>
-                <rect class="a" x="566.81" y="451.02" width="223.33" height="52.36"/>
+            <svg viewBox="183.9 135 632.2 722.5" aria-hidden="true">
+                <path class="f f1" d="M493.4,397.4 L605.3,332.8 L480.3,260.6 L500.0,249.2 L704.2,367.1 L803.1,310.0 L500.0,135.0 L196.9,310.0 L295.8,367.1 L368.4,325.2Z"/>
+                <path class="f f2" d="M592.1,674.8 L717.2,602.6 L717.2,625.4 L513.0,743.3 L513.0,857.5 L816.1,682.5 L816.1,332.5 L717.2,389.6 L717.2,473.4 L592.1,545.6Z"/>
+                <path class="f f3" d="M302.5,492.4 L302.5,636.8 L282.8,625.4 L282.8,389.6 L183.9,332.5 L183.9,682.5 L487.0,857.5 L487.0,743.3 L414.4,701.4 L414.4,557.0Z"/>
             </svg>
             <span>3F Solutions</span>
         </a>

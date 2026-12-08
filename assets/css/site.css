@@ -134,7 +134,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     opacity: .5;
     z-index: 0;
 }
-.no-gl .field-fallback rect { fill: var(--cyan); }
+.no-gl .field-fallback path { fill: var(--cyan); }
 .grain {
     position: fixed;
     inset: -50%;
@@ -160,14 +160,12 @@ main, .footer { position: relative; z-index: 2; }
     top: 50%;
     height: min(30vh, 240px);
     width: auto;
-    aspect-ratio: 720 / 752;
+    aspect-ratio: 632.2 / 722.5;
     transform: translate(-50%, -50%);
     transform-origin: 0 0;
     overflow: visible;
 }
-.intro-mark .b, .intro-mark .a { fill: var(--cyan); transform-box: fill-box; }
-.intro-mark .b { transform-origin: 50% 50%; transform: scaleY(0); }
-.intro-mark .a { transform-origin: 0 50%; transform: scaleX(0); }
+.intro-mark .f { fill: var(--cyan); opacity: 0; }
 .intro-skip {
     position: absolute;
     left: 50%;
@@ -259,14 +257,18 @@ main, .footer { position: relative; z-index: 2; }
 .nav.is-compact .nav-logo { gap: 12px; }
 .nav.is-compact .nav-logo svg { height: 30px; }
 .nav.is-compact .nav-logo span { transform: scale(.76); }
-.nav-logo rect { fill: var(--cyan); transform-box: fill-box; transform-origin: 50% 50%; }
-.nav-logo .a { transform-origin: 0 50%; }
-.nav-logo:hover .b, .footer-mark.in:hover .b { animation: eq .9s var(--ease) both; }
-.nav-logo:hover .b:nth-child(2), .footer-mark.in:hover .b:nth-child(2) { animation-delay: .07s; }
-.nav-logo:hover .b:nth-child(3), .footer-mark.in:hover .b:nth-child(3) { animation-delay: .14s; }
-.nav-logo:hover .a, .footer-mark.in:hover .a { animation: arm .9s var(--ease) both .2s; }
-@keyframes eq { 0% { transform: scaleY(1); } 25% { transform: scaleY(.35); } 55% { transform: scaleY(1.15); } 80% { transform: scaleY(.9); } 100% { transform: scaleY(1); } }
-@keyframes arm { 0% { transform: scaleX(1); } 35% { transform: scaleX(.2); } 70% { transform: scaleX(1.08); } 100% { transform: scaleX(1); } }
+/* kocka: tri F-a, svako lice se na hover odvoji po svojoj osi i vrati */
+.nav-logo .f, .footer-mark .f { fill: var(--cyan); --dx: 0; --dy: -1; }
+.nav-logo .f2, .footer-mark .f2 { --dx: .866; --dy: .5; }
+.nav-logo .f3, .footer-mark .f3 { --dx: -.866; --dy: .5; }
+.nav-logo:hover .f, .footer-mark.in:hover .f { animation: face 1s var(--ease) both; }
+.nav-logo:hover .f2, .footer-mark.in:hover .f2 { animation-delay: .06s; }
+.nav-logo:hover .f3, .footer-mark.in:hover .f3 { animation-delay: .12s; }
+@keyframes face {
+    0%, 100% { transform: none; }
+    38% { transform: translate(calc(var(--dx) * 46px), calc(var(--dy) * 46px)); }
+    62% { transform: translate(calc(var(--dx) * -8px), calc(var(--dy) * -8px)); }
+}
 .is-intro .nav-logo svg { opacity: 0; }
 .nav-links { display: flex; gap: 4px; margin-left: auto; }
 .nav-links a {
@@ -742,13 +744,10 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
     white-space: nowrap;
 }
 .footer-mark svg { height: .8em; width: auto; flex: none; overflow: visible; }
-.footer-mark rect { fill: var(--cyan); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); transition: transform 1.3s var(--ease) .15s; }
-.footer-mark .a { transform-origin: 0 50%; transform: scaleX(0); }
-.footer-mark.in rect { transform: none; }
-.footer-mark.in .b:nth-child(2) { transition-delay: .23s; }
-.footer-mark.in .b:nth-child(3) { transition-delay: .31s; }
-.footer-mark.in .a { transition-delay: .5s; }
-.footer-mark.in .a:last-child { transition-delay: .58s; }
+.footer-mark .f { opacity: 0; transform: translate(calc(var(--dx) * 260px), calc(var(--dy) * 260px)); transition: transform 1.4s var(--ease) .15s, opacity .9s var(--ease) .15s; }
+.footer-mark.in .f { opacity: 1; transform: none; }
+.footer-mark.in .f2 { transition-delay: .27s; }
+.footer-mark.in .f3 { transition-delay: .39s; }
 .footer-bar { display: flex; justify-content: space-between; gap: 20px; margin-top: 6vh; padding-top: 24px; border-top: 1px solid var(--line); }
 .footer a:hover { color: var(--text); }
 .footer nav { display: flex; gap: 22px; }
