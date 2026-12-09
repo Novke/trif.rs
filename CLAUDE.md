@@ -21,6 +21,8 @@ robots) uvek idu na `https://3f.solutions/`. Poddomeni `novica.trif.rs`, `bosko.
 - Lokalna proba: kopija sajta, pa `npm ci --prefix .github/scripts` i `node .github/scripts/build.mjs <folder kopije>` (menja HTML i JS u tom folderu).
 - Avatari: `resources/employees/*-mini.webp` (192×240) za male krugove (trio, owner, `.av`), `*-tim.webp` samo za velike kartice tima. Sličice sajtova u čipovima: `resources/sajtovi/*-thumb.webp`. Nova fotografija člana: napravi obe veličine.
 - Teksture ispod prvog ekrana (sjaj, traka, metal, svila) se ne skidaju odmah: CSS ih zadaje tek uz klasu `.tx-on`, a nju `site.js` dodaje kad je element oko jedan ekran daleko. Do tada se vidi samo `--tint`. Tekstura za hero (tecno) ide odmah. Nova tekstura ispod prvog ekrana prati isto pravilo.
+- Server (nginx na produkciji): kompresija i keš su u `deploy/nginx/3f-brzina.conf` (`include` u server blok; `deploy/` se ne objavljuje). Staging sa istim podešavanjem: `https://3f.dev.trif.rs` (nova verzija) i `https://3f-staro.dev.trif.rs` (`main`), na novica-dev iz `/data/staging/3f/osvezi.sh`.
+- Umami skripta ima `data-domains="3f.solutions"`: posete sa staging-a i `localhost`-a se ne broje.
 - Animacije u `site.js` prvo čitaju (`getBoundingClientRect`, `scrollY`), pa tek onda pišu, i pišu samo kad se vrednost promeni. Tako se izbegava layout thrash; novi efekti treba da prate isto pravilo.
 
 ## SEO fajlovi (ne brisati)

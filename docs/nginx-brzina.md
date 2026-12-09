@@ -9,6 +9,11 @@ Posle `feat/brzina` CSS je ubačen u HTML (koji ide sa gzip-om), a `pins.js` i `
 bez kompresije (~15 + ~13 KB; sa gzip-om bi bili ~3× manji). Zato je tačka 1 najkorisnija.
 Nijedna preporuka nije obavezna: sajt radi i bez njih. Ovo ide u `server { }` blok za `3f.solutions` (i `trif.rs`).
 
+**Gotov fajl za server: `deploy/nginx/3f-brzina.conf`** (`include` u server blok, umesto postojećih `location` blokova sa
+`expires`). U odnosu na primer ispod: Cache-Control samo kroz `add_header` (sa `expires` idu dva Cache-Control zaglavlja),
+`site.webmanifest` dobija tip `application/manifest+json` (nginx ga ne zna, pa nije išao kroz gzip), i `always`, da
+zaglavlje ide i uz 404. Isti fajl koristi staging `https://3f.dev.trif.rs` (folder `deploy/` se ne objavljuje).
+
 Pažnja: `add_header` u `location` bloku poništava sve `add_header` iz `server` bloka (npr. HSTS ili druge
 bezbednosna zaglavlja). Ako ih server blok ima, ponovi ih u svakom `location` bloku ispod.
 
