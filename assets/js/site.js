@@ -67,6 +67,16 @@
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
     $$('[data-reveal], [data-split], [data-flow]').forEach(function (el) { io.observe(el); });
 
+    // teksture ispod prvog ekrana se skidaju tek kad je element oko jedan ekran daleko
+    var txo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('tx-on');
+            txo.unobserve(e.target);
+        });
+    }, { rootMargin: '100% 0px 100% 0px' });
+    $$('.tx-sjaj, .tx-traka, .tx-metal, .direct').forEach(function (el) { txo.observe(el); });
+
     function typeRewrite(box) {
         var p = $('[data-type]', box);
         if (!p || reduced) return;
@@ -164,13 +174,18 @@
     document.addEventListener('visibilitychange', sections);
 
     /* ---------- manifest ---------- */
-    var manSec = $('.manifest');
-    function manifest() {
+    var manSec = $('.manifest'), litNow = 0, litGoal = 0;
+    function manifestRead() {
         if (!manSec || !mwords.length) return;
         var r = manSec.getBoundingClientRect();
         var p = clamp((innerHeight * 0.55 - r.top) / (r.height - innerHeight * 0.45), 0, 1);
-        var lit = Math.round(p * mwords.length * 1.08);
-        for (var i = 0; i < mwords.length; i++) mwords[i].classList.toggle('lit', i < lit);
+        litGoal = Math.min(mwords.length, Math.round(p * mwords.length * 1.08));
+    }
+    // menjaju se samo reči između starog i novog broja upaljenih
+    function manifestWrite() {
+        if (litGoal === litNow) return;
+        for (var i = Math.min(litNow, litGoal); i < Math.max(litNow, litGoal); i++) mwords[i].classList.toggle('lit', i < litGoal);
+        litNow = litGoal;
     }
 
     /* ---------- marquee ---------- */
@@ -180,19 +195,24 @@
         while (row.firstChild) seg.appendChild(row.firstChild);
         row.appendChild(seg);
         for (var i = 0; i < 3; i++) row.appendChild(seg.cloneNode(true));
-        return { el: row, seg: seg, dir: parseFloat(row.getAttribute('data-mq')), x: 0, w: 1 };
+        return { el: row, seg: seg, dir: parseFloat(row.getAttribute('data-mq')), x: 0, w: 1, vis: true };
     });
+    // red van ekrana i dalje putuje, ali mu se transform ne upisuje (skew i translate ne menjaju visinu reda)
+    function mqRead() {
+        var vh = innerHeight;
+        rows.forEach(function (r) { var b = r.el.getBoundingClientRect(); r.vis = b.bottom > -40 && b.top < vh + 40; });
+    }
     function mqMeasure() { rows.forEach(function (r) { r.w = r.seg.getBoundingClientRect().width || 1; }); }
     var skew = 0, lastY = scrollY;
-    function marquee(dt) {
-        var v = scrollY - lastY; lastY = scrollY;
+    function marquee(dt, sy) {
+        var v = sy - lastY; lastY = sy;
         skew += (clamp(v * 0.25, -10, 10) - skew) * 0.12;
         rows.forEach(function (r, i) {
             var sp = (i === 0 ? 70 : 45) * dt + Math.abs(v) * 0.35;
             r.x -= sp * r.dir;
             if (r.x <= -r.w) r.x += r.w;
             if (r.x > 0) r.x -= r.w;
-            r.el.style.transform = 'translate3d(' + r.x.toFixed(2) + 'px,0,0) skewX(' + (-skew * r.dir).toFixed(2) + 'deg)';
+            if (r.vis) r.el.style.transform = 'translate3d(' + r.x.toFixed(2) + 'px,0,0) skewX(' + (-skew * r.dir).toFixed(2) + 'deg)';
         });
     }
 
@@ -214,16 +234,23 @@
     document.addEventListener('pointerleave', function () { cursor.classList.add('is-hidden'); });
     document.addEventListener('pointerenter', function () { cursor.classList.remove('is-hidden'); });
 
-    var heroEl = $('.hero');
-    function letters() {
-        if (!fine || reduced || !moved) return;
+    // prvo se izmere sva slova, pa se tek onda upisuju debljine (ranije je svako upisivanje teralo novi raspored strane)
+    var heroEl = $('.hero'), chGoal = [], chSet = [];
+    function lettersRead() {
+        if (!fine || reduced || !moved) return false;
         var hr = heroEl.getBoundingClientRect();
-        if (hr.bottom < 0) return;
+        if (hr.bottom < 0) return false;
         for (var i = 0; i < chars.length; i++) {
             var r = chars[i].getBoundingClientRect();
             var dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
             var g = Math.exp(-(dx * dx + dy * dy) / (2 * 150 * 150));
-            chars[i].style.setProperty('--w', Math.round(560 + 340 * g));
+            chGoal[i] = Math.round(560 + 340 * g);
+        }
+        return true;
+    }
+    function lettersWrite() {
+        for (var i = 0; i < chars.length; i++) {
+            if (chGoal[i] !== chSet[i]) { chSet[i] = chGoal[i]; chars[i].style.setProperty('--w', chGoal[i]); }
         }
     }
 
@@ -268,18 +295,25 @@
     /* ---------- glavna petlja ---------- */
 
     /* ---------- scene usluga (parallax u okviru) ---------- */
-    var covers = $$('.cover img');
-    function coverFrame() {
+    var covers = $$('.cover img'), cyGoal = [], cySet = [];
+    function coverRead() {
         if (reduced) return;
-        covers.forEach(function (img) {
+        covers.forEach(function (img, i) {
             var r = img.parentNode.getBoundingClientRect();
-            if (r.bottom < 0 || r.top > innerHeight) return;
+            if (r.bottom < 0 || r.top > innerHeight) { cyGoal[i] = null; return; }
             var p = clamp((r.top + r.height / 2) / innerHeight - 0.5, -0.7, 0.7);
-            img.style.setProperty('--cy', (p * -7).toFixed(2) + '%');
+            cyGoal[i] = (p * -7).toFixed(2) + '%';
+        });
+    }
+    function coverWrite() {
+        covers.forEach(function (img, i) {
+            if (cyGoal[i] != null && cyGoal[i] !== cySet[i]) { cySet[i] = cyGoal[i]; img.style.setProperty('--cy', cyGoal[i]); }
         });
     }
 
-    var lastT = performance.now();
+    /* Kadar: prvo sva merenja (getBoundingClientRect, scrollY), pa tek onda upisivanje u DOM, i to samo kad se vrednost
+       promenila. Merenje posle upisivanja tera pregledač da u istom kadru ponovo računa stil i raspored. */
+    var lastT = performance.now(), dotSet = '', ringSet = '';
     function frame(now) {
         var dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
         if (sm.active) {
@@ -287,16 +321,22 @@
             if (Math.abs(sm.t - sm.y) < 0.4) { sm.y = sm.t; sm.active = false; }
             window.scrollTo(0, sm.y);
         }
+        var sy = scrollY;
+        sections();
+        coverRead();
+        manifestRead();
+        mqRead();
+        var lt = lettersRead();
         if (fine) {
             rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-            dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
-            ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+            var a = 'translate3d(' + mx + 'px,' + my + 'px,0)', b = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+            if (a !== dotSet) { dotSet = a; dot.style.transform = a; }
+            if (b !== ringSet) { ringSet = b; ring.style.transform = b; }
         }
-        sections();
-        coverFrame();
-        manifest();
-        marquee(dt);
-        letters();
+        coverWrite();
+        manifestWrite();
+        marquee(dt, sy);
+        if (lt) lettersWrite();
         requestAnimationFrame(frame);
     }
 
