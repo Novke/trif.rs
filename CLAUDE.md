@@ -10,7 +10,7 @@ robots) uvek idu na `https://3f.solutions/`. Poddomeni `novica.trif.rs`, `bosko.
 - `index.html` je engleska verzija i podrazumevana (`https://3f.solutions/`).
 - `sr/index.html` je srpska verzija (`https://3f.solutions/sr/`); putanje do `assets/` i `resources/` počinju sa `../`.
 - **Svaka izmena markup-a ide u oba fajla.** Struktura, klase i `id`-jevi sekcija (`#usluge`, `#tim`, `#kontakt`...) su isti u obe verzije, razlikuje se samo tekst.
-- Automatski izbor: inline skripta na vrhu `<head>` u `index.html` šalje na `sr/` (uz isti `#hash`) posetioce čija je vremenska zona `Europe/Belgrade` ili kojima je srpski prvi jezik pregledača. Prekidač EN/SR (nav, meni, futer; `data-lang`) pamti izbor u `localStorage['3f-lang']`, a zapamćen izbor ima prednost. `sr/` nikad ne preusmerava.
+- Engleski je podrazumevan za sve (od 2026-12-07 nema automatskog izbora po vremenskoj zoni ni jeziku pregledača). Inline skripta na vrhu `<head>` u `index.html` šalje na `sr/` (uz isti `#hash`) samo kad je u `localStorage['3f-lang']` zapamćen `sr`. Prekidač EN/SR (nav, meni, futer; `data-lang`) pamti izbor. `sr/` nikad ne preusmerava.
 - Novi HTML fajl u novom folderu: dodaj ga u `sed` za cache-bust u `deploy.yml`.
 
 ## Brzina (build pri deploy-u)
