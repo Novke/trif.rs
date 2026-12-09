@@ -432,7 +432,7 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 .hero-title .ln:nth-child(2) .ln-in { transition-delay: .09s; }
 .hero-title .ln:nth-child(3) .ln-in { transition-delay: .18s; }
 .is-ready .hero-title .ln-in { transform: none; }
-.hero-title .ch { display: inline-block; font-weight: var(--w, 700); transition: font-weight .5s var(--ease); }
+.hero-title .ch { display: inline-block; font-weight: var(--w, 700); } /* tranzicija debljine je u site.js (lettersWrite) */
 .hero-title .ln:nth-child(3) { color: var(--cyan); }
 .hero-sub { margin: 26px 0 0; max-width: 32em; font-size: clamp(17px, 1.35vw, 20px); color: #b8c6c7; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }

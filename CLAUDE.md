@@ -24,6 +24,7 @@ robots) uvek idu na `https://3f.solutions/`. Poddomeni `novica.trif.rs`, `bosko.
 - Server (nginx na produkciji): kompresija i keš su u `deploy/nginx/3f-brzina.conf` (`include` u server blok; `deploy/` se ne objavljuje). Staging sa istim podešavanjem: `https://3f.dev.trif.rs` (nova verzija) i `https://3f-staro.dev.trif.rs` (`main`), na novica-dev iz `/data/staging/3f/osvezi.sh`.
 - Umami skripta ima `data-domains="3f.solutions"`: posete sa staging-a i `localhost`-a se ne broje.
 - Animacije u `site.js` prvo čitaju (`getBoundingClientRect`, `scrollY`), pa tek onda pišu, i pišu samo kad se vrednost promeni. Tako se izbegava layout thrash; novi efekti treba da prate isto pravilo.
+- Debljina slova u hero naslovu (`.ch`, `--w`) nema CSS tranziciju. Klizanje radi `lettersWrite` u `site.js` (ista kriva, 0,5 s), a međukoraci se zaokružuju na 4 jedinice debljine. CSS tranzicija je u svakom kadru davala necelu debljinu, pa je pregledač za svako slovo pravio novu instancu varijabilnog fonta i hero je seckao dok se miš pomera. Ne vraćaj `transition: font-weight` na `.ch`.
 
 ## SEO fajlovi (ne brisati)
 

@@ -248,9 +248,61 @@
         }
         return true;
     }
-    function lettersWrite() {
+    /* Debljina klizi ka cilju istom tranzicijom kakvu je ranije radio CSS (font-weight .5s cubic-bezier(.2,.8,.2,1),
+       uz skraćivanje pri povratku kao u specifikaciji CSS tranzicija). CSS je u svakom kadru davao novu, necelu debljinu,
+       pa je pregledač za svako slovo pravio novu instancu fonta i ponovo ga oblikovao: ~6 ms rasporeda po kadru na
+       usporenom procesoru. Ovde se međukoraci zaokružuju na W_STEP jedinica (opseg je 560–900), pa se instance ponovo
+       koriste (~0,8 ms). Kad tranzicija stigne do kraja, upisuje se tačan cilj. */
+    var W_DUR = 500, W_STEP = 4, chAnim = [], lettersBusy = false;
+    var easeW = (function (x1, y1, x2, y2) {
+        var ax = 1 - 3 * x2 + 3 * x1, bx = 3 * x2 - 6 * x1, cx = 3 * x1;
+        var ay = 1 - 3 * y2 + 3 * y1, by = 3 * y2 - 6 * y1, cy = 3 * y1;
+        return function (x) {
+            if (x <= 0) return 0;
+            if (x >= 1) return 1;
+            var t = x, i, e, d;
+            for (i = 0; i < 8; i++) {
+                e = ((ax * t + bx) * t + cx) * t - x;
+                if (Math.abs(e) < 1e-7) return ((ay * t + by) * t + cy) * t;
+                d = (3 * ax * t + 2 * bx) * t + cx;
+                if (Math.abs(d) < 1e-6) break;
+                t -= e / d;
+            }
+            var lo = 0, hi = 1; t = x;
+            for (i = 0; i < 30; i++) {
+                e = ((ax * t + bx) * t + cx) * t - x;
+                if (Math.abs(e) < 1e-7) break;
+                if (e > 0) hi = t; else lo = t;
+                t = (lo + hi) / 2;
+            }
+            return ((ay * t + by) * t + cy) * t;
+        };
+    })(.2, .8, .2, 1);
+    function lettersWrite(now) {
+        lettersBusy = false;
         for (var i = 0; i < chars.length; i++) {
-            if (chGoal[i] !== chSet[i]) { chSet[i] = chGoal[i]; chars[i].style.setProperty('--w', chGoal[i]); }
+            var a = chAnim[i];
+            if (!a) a = chAnim[i] = { from: 700, to: 700, rsv: 700, rsf: 1, t0: 0, dur: 0, cur: 700, k: 1 };
+            var g = chGoal[i];
+            if (g !== undefined && g !== a.to) {
+                var running = a.k < 1;
+                if (running && g === a.rsv) {
+                    // povratak ka početnoj vrednosti tranzicije koja još traje: kraće trajanje (CSS Transitions, „reversing")
+                    var f = clamp(Math.abs(easeW(a.k) * a.rsf + (1 - a.rsf)), 0, 1);
+                    a.rsv = a.to; a.rsf = f; a.dur = W_DUR * f;
+                } else {
+                    a.rsv = a.cur; a.rsf = 1; a.dur = W_DUR;
+                }
+                a.from = a.cur; a.to = g; a.t0 = now; a.k = 0;
+            }
+            var out;
+            if (a.k < 1) {
+                a.k = a.dur > 0 ? Math.min(1, (now - a.t0) / a.dur) : 1;
+                a.cur = a.k < 1 ? a.from + (a.to - a.from) * easeW(a.k) : a.to;
+                out = a.k < 1 ? Math.round(a.cur / W_STEP) * W_STEP : a.to;
+                if (a.k < 1) lettersBusy = true;
+            } else out = a.to;
+            if (out !== chSet[i] && (chSet[i] !== undefined || out !== 700)) { chSet[i] = out; chars[i].style.setProperty('--w', out); }
         }
     }
 
@@ -336,7 +388,7 @@
         coverWrite();
         manifestWrite();
         marquee(dt, sy);
-        if (lt) lettersWrite();
+        if (lt || lettersBusy) lettersWrite(now);
         requestAnimationFrame(frame);
     }
 
