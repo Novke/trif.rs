@@ -69,7 +69,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tx, .mq-big .mq-seg {
     --tint: #0b9a9a;
     color: transparent;
-    background-image: linear-gradient(var(--tint), var(--tint)), var(--tx);
+    background-image: linear-gradient(var(--tint), var(--tint)), var(--tx, none);
     background-blend-mode: screen;
     background-repeat: no-repeat;
     background-size: 100% 100%, var(--txs, 160% auto);
@@ -81,9 +81,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes txdrift { to { background-position: 0 0, var(--txb, 100% 60%); } }
 .tx-tecno, .mq-big .mq-seg { --tx: url("../../resources/teksture/tecno.webp"); }
 .mq-big .mq-seg { --tint: #4b6266; --txs: 120% auto; --txd: 22s; }
-.tx-sjaj { --tx: url("../../resources/teksture/sjaj.webp"); --tint: #6f8c90; --txs: 260% auto; --txa: 100% 50%; --txb: 40% 50%; }
-.tx-traka { --tx: url("../../resources/teksture/traka.webp"); --tint: #8b7a84; --txs: 240% auto; --txa: 0% 60%; --txb: 100% 40%; }
-.tx-metal { --tx: url("../../resources/teksture/metal.webp"); --tint: #7d8c8f; --txs: 130% auto; --txa: 30% 30%; --txb: 70% 70%; }
+.tx-sjaj { --tint: #6f8c90; --txs: 260% auto; --txa: 100% 50%; --txb: 40% 50%; }
+.tx-traka { --tint: #8b7a84; --txs: 240% auto; --txa: 0% 60%; --txb: 100% 40%; }
+.tx-metal { --tint: #7d8c8f; --txs: 130% auto; --txa: 30% 30%; --txb: 70% 70%; }
+/* teksture ispod prvog ekrana: site.js doda .tx-on kad je element ~1 ekran daleko (pre toga samo --tint) */
+.tx-sjaj.tx-on { --tx: url("../../resources/teksture/sjaj.webp"); }
+.tx-traka.tx-on { --tx: url("../../resources/teksture/traka.webp"); }
+.tx-metal.tx-on { --tx: url("../../resources/teksture/metal.webp"); }
+.direct.tx-on { --svila: url("../../resources/teksture/svila.webp"); }
 .tx, .mq-big .mq-seg { padding-top: .14em; padding-bottom: .22em; margin-top: -.14em; margin-bottom: -.22em; }
 .cover {
     position: relative;
@@ -104,7 +109,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 
 .direct a { position: relative; overflow: hidden; isolation: isolate; }
-.direct a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 17, 20, .86), rgba(10, 17, 20, .3)), url("../../resources/teksture/svila.webp") var(--sp, 50% 50%) / 220% auto no-repeat; opacity: 0; transition: opacity .5s var(--ease), background-position 1.4s var(--ease); }
+.direct a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 17, 20, .86), rgba(10, 17, 20, .3)), var(--svila, none) var(--sp, 50% 50%) / 220% auto no-repeat; opacity: 0; transition: opacity .5s var(--ease), background-position 1.4s var(--ease); }
 .direct li:nth-child(1) a { --sp: 0% 30%; }
 .direct li:nth-child(2) a { --sp: 50% 60%; }
 .direct li:nth-child(3) a { --sp: 100% 40%; }

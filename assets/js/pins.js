@@ -187,7 +187,10 @@
     /* ---------- stanje ---------- */
     var canvas, gl, prog, U = {}, vao, gridBuf, dynBuf, cubeN = 0;
     var NX = 0, NY = 0, N = 0, W = 0, HH = 0, dpr = 1;
-    var hgt, vel, from, to, tintFrom, tintTo, heat, tint, delay, dyn;
+    var hgt, vel, from, to, tintFrom, tintTo, heat, tint, delay, dyn, goalA;
+    // talas u mirovanju: sin po koloni i po redu (sin(a+b) = sin a cos b + cos a sin b), umesto 2 sin po iglici
+    var waveC, waveSB, waveCB, waveRS, waveRC;
+    var dirty = true;
     var cur = { shape: null, place: null, t0: 0 };
     var VP, IVP, eye = [0, 0, 1], D = 50;
     var cam = { yaw: 0, pitch: 0.36, ty: 0, tp: 0.36, my: 0, mp: 0 };
@@ -247,14 +250,19 @@
         var pp = pitchPx();
         NX = Math.ceil(W / pp * 1.3); NY = Math.ceil(HH / pp * 1.6);
         N = NX * NY;
+        // instance idu od bliskih ka dalekim redovima (kamera je na +y), da test dubine odbaci skrivene piksele pre senčenja
         var g = new Float32Array(N * 2), i = 0;
-        for (var y = 0; y < NY; y++) for (var x = 0; x < NX; x++) { g[i++] = x; g[i++] = y; }
+        for (var y = NY - 1; y >= 0; y--) for (var x = NX - 1; x >= 0; x--) { g[i++] = x; g[i++] = y; }
         var old = hgt;
         hgt = new Float32Array(N); vel = new Float32Array(N);
         from = new Float32Array(N); to = new Float32Array(N);
         tintFrom = new Float32Array(N); tintTo = new Float32Array(N);
         heat = new Float32Array(N); tint = new Float32Array(N);
-        delay = new Float32Array(N); dyn = new Float32Array(N * 3);
+        delay = new Float32Array(N); dyn = new Float32Array(N * 3); goalA = new Float32Array(N);
+        waveC = new Float64Array(NX); waveSB = new Float64Array(NX); waveCB = new Float64Array(NX);
+        waveRS = new Float64Array(NY); waveRC = new Float64Array(NY);
+        for (var wx = 0; wx < NX; wx++) { waveSB[wx] = Math.sin(wx * 0.05); waveCB[wx] = Math.cos(wx * 0.05); }
+        dirty = true;
         for (i = 0; i < N; i++) {
             var gx = i % NX;
             var h = Math.sin(i * 12.9898) * 43758.5453; h -= Math.floor(h);
@@ -283,19 +291,29 @@
         var X0 = (gl0[0] + 0.5) * RS, X1 = (gr[0] + 0.5) * RS;
         var Y0 = (NY - (gt[1] + 0.5)) * RS, Y1 = (NY - (gb[1] + 0.5)) * RS;
         var bw = X1 - X0, bh = Y1 - Y0;
-        rc.width = NX * RS; rc.height = NY * RS;
+        // platno se pravi samo kad se promeni veličina (dodela width ga svaki put iznova alocira)
+        if (rc.width !== NX * RS || rc.height !== NY * RS) { rc.width = NX * RS; rc.height = NY * RS; }
         rx.setTransform(1, 0, 0, 1, 0, 0);
         rx.fillStyle = '#000'; rx.fillRect(0, 0, rc.width, rc.height);
         var sc = Math.min(bw / def.w, bh / def.h);
-        rx.setTransform(sc, 0, 0, sc, X0 + (bw - def.w * sc) / 2, Y0 + (bh - def.h * sc) / 2);
+        var tx = X0 + (bw - def.w * sc) / 2, ty = Y0 + (bh - def.h * sc) / 2;
+        rx.save();
+        rx.setTransform(sc, 0, 0, sc, tx, ty);
         def.draw(rx, clock);
-        var d = rx.getImageData(0, 0, rc.width, rc.height).data, rw = rc.width, k = 1 / (RS * RS * 255);
-        for (var gy = 0; gy < NY; gy++) {
-            var row0 = (NY - 1 - gy) * RS;
-            for (var gx = 0; gx < NX; gx++) {
+        rx.restore();
+        // čita se samo okvir oblika sa rezervom od 15 % (oblici izlaze najviše ~3 % van svog okvira); van njega je sve crno = 0
+        var mx = def.w * 0.15, my = def.h * 0.15;
+        var c0 = Math.max(0, Math.floor((tx - mx * sc) / RS) - 1), c1 = Math.min(NX - 1, Math.ceil((tx + (def.w + mx) * sc) / RS) + 1);
+        var r0 = Math.max(0, Math.floor((ty - my * sc) / RS) - 1), r1 = Math.min(NY - 1, Math.ceil((ty + (def.h + my) * sc) / RS) + 1);
+        if (c1 < c0 || r1 < r0) return;
+        var rw = (c1 - c0 + 1) * RS, k = 1 / (RS * RS * 255);
+        var d = rx.getImageData(c0 * RS, r0 * RS, rw, (r1 - r0 + 1) * RS).data;
+        for (var r = r0; r <= r1; r++) {
+            var gy = NY - 1 - r, row0 = (r - r0) * RS;
+            for (var gx = c0; gx <= c1; gx++) {
                 var sr = 0, sg = 0;
                 for (var yy = 0; yy < RS; yy++) {
-                    var o = ((row0 + yy) * rw + gx * RS) * 4;
+                    var o = ((row0 + yy) * rw + (gx - c0) * RS) * 4;
                     for (var xx = 0; xx < RS; xx++, o += 4) { sr += d[o]; sg += d[o + 1]; }
                 }
                 var j = gy * NX + gx;
@@ -344,17 +362,22 @@
 
         var since = t - cur.t0, idle = reduced ? 0 : 0.035;
         var K = 0.075, DA = 0.855;
-        for (i = 0; i < N; i++) {
-            var on = since >= delay[i] || !started;
-            var goal = started ? (on ? to[i] : from[i]) : 0;
-            var tg = on ? tintTo[i] : tintFrom[i];
-            if (idle) {
-                var gx = i % NX, gy = (i / NX) | 0;
-                goal += idle * (Math.sin(gx * 0.19 + t * 1.05) + Math.sin(gy * 0.16 - t * 0.83 + gx * 0.05));
+        if (idle) {
+            for (var wx = 0; wx < NX; wx++) waveC[wx] = Math.sin(wx * 0.19 + t * 1.05);
+            for (var wy = 0; wy < NY; wy++) { var wa = wy * 0.16 - t * 0.83; waveRS[wy] = Math.sin(wa); waveRC[wy] = Math.cos(wa); }
+        }
+        i = 0;
+        for (var gy = 0; gy < NY; gy++) {
+            var rs = waveRS[gy], rcs = waveRC[gy];
+            for (var gx = 0; gx < NX; gx++, i++) {
+                var on = since >= delay[i] || !started;
+                var goal = started ? (on ? to[i] : from[i]) : 0;
+                var tg = on ? tintTo[i] : tintFrom[i];
+                if (idle) goal += idle * (waveC[gx] + (rs * waveCB[gx] + rcs * waveSB[gx]));
+                goalA[i] = goal;
+                tint[i] += (tg - tint[i]) * 0.08;
+                heat[i] *= 0.955;
             }
-            dyn[i * 3 + 1] = goal; // privremeno
-            tint[i] += (tg - tint[i]) * 0.08;
-            heat[i] *= 0.955;
         }
         // kursor: lokalno podizanje + trag
         if (mouse.str > 0.01) {
@@ -364,7 +387,7 @@
                 for (var x = Math.max(0, cx - R); x <= Math.min(NX - 1, cx + R); x++) {
                     var dx = x - mouse.gx, dy = y - mouse.gy, g = Math.exp(-(dx * dx + dy * dy) / s2) * mouse.str;
                     var j = y * NX + x;
-                    dyn[j * 3 + 1] += 0.5 * g;
+                    goalA[j] += 0.5 * g;
                     if (g * gain > heat[j]) heat[j] = g * gain;
                 }
             }
@@ -380,17 +403,18 @@
                 var ddx = xx - rp.gx, ddy = yy - rp.gy, dd = Math.sqrt(ddx * ddx + ddy * ddy) - rad;
                 if (dd > 5 || dd < -5) continue;
                 var gg = amp * Math.exp(-(dd * dd) / w2), jj = yy * NX + xx;
-                dyn[jj * 3 + 1] += gg;
+                goalA[jj] += gg;
                 if (gg * 0.9 > heat[jj]) heat[jj] = gg * 0.9;
             }
         }
         for (i = 0; i < N; i++) {
-            var gl2 = dyn[i * 3 + 1];
+            var gl2 = goalA[i];
             if (reduced) { hgt[i] = gl2; }
             else { vel[i] = (vel[i] + (gl2 - hgt[i]) * K) * DA; hgt[i] += vel[i]; }
-            dyn[i * 3] = hgt[i];
-            dyn[i * 3 + 1] = heat[i];
-            dyn[i * 3 + 2] = tint[i];
+            var o = (N - 1 - i) * 3; // instance su u obrnutom redosledu (vidi build)
+            dyn[o] = hgt[i];
+            dyn[o + 1] = heat[i];
+            dyn[o + 2] = tint[i];
         }
     }
 
@@ -423,7 +447,8 @@
         var steps = 0;
         while (acc >= 1 / 60 && steps < 3) { step(1 / 60); acc -= 1 / 60; steps++; }
         if (steps === 3) acc = 0;
-        draw();
+        // bez koraka simulacije slika bi bila ista kao prošla (na ekranima od 120+ Hz to je svaki drugi kadar)
+        if (steps || dirty) { draw(); dirty = false; }
     }
 
     /* ---------- javni API ---------- */
@@ -454,6 +479,8 @@
             dynBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, dynBuf);
             gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(3, 1);
             gl.enable(gl.DEPTH_TEST);
+            // zadnje strane iglica su uvek skrivene prednjim (kamera je iznad polja), pa se ni ne crtaju
+            gl.enable(gl.CULL_FACE);
             build();
             var rt;
             window.addEventListener('resize', function () {
@@ -499,7 +526,7 @@
         },
         run: function (on) {
             if (!gl) return;
-            if (on && !running) { running = true; lastT = 0; raf = requestAnimationFrame(loop); }
+            if (on && !running) { running = true; lastT = 0; dirty = true; raf = requestAnimationFrame(loop); }
             else if (!on && running) { running = false; cancelAnimationFrame(raf); }
         }
     };

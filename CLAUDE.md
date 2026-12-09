@@ -13,6 +13,16 @@ robots) uvek idu na `https://3f.solutions/`. Poddomeni `novica.trif.rs`, `bosko.
 - Automatski izbor: inline skripta na vrhu `<head>` u `index.html` šalje na `sr/` (uz isti `#hash`) posetioce čija je vremenska zona `Europe/Belgrade` ili kojima je srpski prvi jezik pregledača. Prekidač EN/SR (nav, meni, futer; `data-lang`) pamti izbor u `localStorage['3f-lang']`, a zapamćen izbor ima prednost. `sr/` nikad ne preusmerava.
 - Novi HTML fajl u novom folderu: dodaj ga u `sed` za cache-bust u `deploy.yml`.
 
+## Brzina (build pri deploy-u)
+
+- U repo-u se radi samo na čitljivim izvorima: `assets/css/site.css`, `assets/js/pins.js`, `assets/js/site.js`, HTML sa `<link>`/`<script src>`. Lokalno sajt radi i bez build-a.
+- `deploy.yml` posle cache-bust-a pokreće `.github/scripts/build.mjs` (esbuild + html-minifier-terser, verzije zaključane u `.github/scripts/package-lock.json`): u `index.html` i `sr/index.html` smanji HTML i umesto `<link>` ubaci smanjen CSS, sa `url()` putanjama prepisanim za tu stranu, a `pins.js`/`site.js` smanji na istom mestu (`<script src>` ostaje). Produkcija ne kompresuje CSS/JS, a HTML kompresuje, pa ovako ide manje bajtova i nema blokirajućeg CSS zahteva. JS se ne ubacuje u HTML: tada se izvršava u istom zadatku kao parsiranje, fontovi stižu kasno i prvi prikaz kasni ~2,5× (izmereno).
+- Build pada (i deploy se ne radi) ako ne nađe tačno jedan `<link>` za `site.css` i po jedan `<script src>` za `pins.js`/`site.js`. Novi CSS/JS fajl dodaj u `build.mjs`.
+- Lokalna proba: kopija sajta, pa `npm ci --prefix .github/scripts` i `node .github/scripts/build.mjs <folder kopije>` (menja HTML i JS u tom folderu).
+- Avatari: `resources/employees/*-mini.webp` (192×240) za male krugove (trio, owner, `.av`), `*-tim.webp` samo za velike kartice tima. Sličice sajtova u čipovima: `resources/sajtovi/*-thumb.webp`. Nova fotografija člana: napravi obe veličine.
+- Teksture ispod prvog ekrana (sjaj, traka, metal, svila) se ne skidaju odmah: CSS ih zadaje tek uz klasu `.tx-on`, a nju `site.js` dodaje kad je element oko jedan ekran daleko. Do tada se vidi samo `--tint`. Tekstura za hero (tecno) ide odmah. Nova tekstura ispod prvog ekrana prati isto pravilo.
+- Animacije u `site.js` prvo čitaju (`getBoundingClientRect`, `scrollY`), pa tek onda pišu, i pišu samo kad se vrednost promeni. Tako se izbegava layout thrash; novi efekti treba da prate isto pravilo.
+
 ## SEO fajlovi (ne brisati)
 
 - `favicon.ico`, `resources/icon*.png|svg`, `resources/apple-touch-icon.png` i `site.webmanifest`: kvadratne ikonice (Google u pretrazi traži kvadratnu, bar 48 px).
