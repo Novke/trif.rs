@@ -35,6 +35,11 @@ robots) uvek idu na `https://3f.solutions/`. Poddomeni `novica.trif.rs`, `bosko.
 - H1 na obe strane je kicker sa oblastima („Software · Design · Copywriting“), a slogan „Fast. Flexible. Fantastic.“ je `<p class="hero-title">`.
 - Telefon (+381 65 354 7340) i grad (Beograd) su u futeru i u JSON-LD obe strane, isti kao u Google Business Profile-u. Menjaju se zajedno.
 
+## Tekst sajta (copywriting)
+
+Slogan, naslove, tekst sekcija i dugmad piši kroz skill `copywriting` (`.claude/skills/copywriting/`, brief za 3F je
+`brief-3f.md`). Radni fajlovi i tekst za predaju Bošku idu u `docs/copy/`.
+
 ## Specifikacije
 
 `docs/` se ne objavljuje (isključen u `deploy.yml`). `docs/specs/2026-12-07-strane-usluga.md`: strane usluga i primeri radova (sledeći SEO korak).
