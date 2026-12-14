@@ -351,6 +351,8 @@
                   inq.classList.add('is-sent');
                   inqOk.hidden = false;
                   inqOk.focus({ preventScroll: true });
+                  var okTop = inqOk.getBoundingClientRect().top;
+                  if (okTop < 100 || okTop > innerHeight - 160) scrollToY(okTop + scrollY - innerHeight * 0.3);
                   if (window.umami) umami.track('upit');
               })
               .catch(function () { inqErr.hidden = false; })
