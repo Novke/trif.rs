@@ -11,13 +11,13 @@ robots) uvek idu na `https://3f.solutions/`. Poddomeni `novica.trif.rs`, `bosko.
 - `sr/index.html` je srpska verzija (`https://3f.solutions/sr/`); putanje do `assets/` i `resources/` počinju sa `../`.
 - **Svaka izmena markup-a ide u oba fajla.** Struktura, klase i `id`-jevi sekcija (`#usluge`, `#tim`, `#kontakt`...) su isti u obe verzije, razlikuje se samo tekst.
 - Automatski izbor: inline skripta na vrhu `<head>` u `index.html` šalje na `sr/` (uz isti `#hash`) posetioce čija je vremenska zona `Europe/Belgrade` ili kojima je srpski prvi jezik pregledača. Prekidač EN/SR (nav, meni, futer; `data-lang`) pamti izbor u `localStorage['3f-lang']`, a zapamćen izbor ima prednost. `sr/` nikad ne preusmerava.
-- Novi HTML fajl u novom folderu: dodaj ga u `sed` za cache-bust u `deploy.yml`.
+- Nova strana (HTML u novom folderu): dodaj je u `PAGES` u `.github/scripts/build.mjs`, u `sitemap.xml` (sa `xhtml:link` parom) i u IndexNow `urlList` u `deploy.yml`. Cache-bust u `deploy.yml` već hvata sve `*.html`.
 
 ## Brzina (build pri deploy-u)
 
 - U repo-u se radi samo na čitljivim izvorima: `assets/css/site.css`, `assets/js/pins.js`, `assets/js/site.js`, HTML sa `<link>`/`<script src>`. Lokalno sajt radi i bez build-a.
-- `deploy.yml` posle cache-bust-a pokreće `.github/scripts/build.mjs` (esbuild + html-minifier-terser, verzije zaključane u `.github/scripts/package-lock.json`): u `index.html` i `sr/index.html` smanji HTML i umesto `<link>` ubaci smanjen CSS, sa `url()` putanjama prepisanim za tu stranu, a `pins.js`/`site.js` smanji na istom mestu (`<script src>` ostaje). Produkcija ne kompresuje CSS/JS, a HTML kompresuje, pa ovako ide manje bajtova i nema blokirajućeg CSS zahteva. JS se ne ubacuje u HTML: tada se izvršava u istom zadatku kao parsiranje, fontovi stižu kasno i prvi prikaz kasni ~2,5× (izmereno).
-- Build pada (i deploy se ne radi) ako ne nađe tačno jedan `<link>` za `site.css` i po jedan `<script src>` za `pins.js`/`site.js`. Novi CSS/JS fajl dodaj u `build.mjs`.
+- `deploy.yml` posle cache-bust-a pokreće `.github/scripts/build.mjs` (esbuild + html-minifier-terser, verzije zaključane u `.github/scripts/package-lock.json`): na stranama iz `PAGES` (početne i strana Radovi) smanji HTML i umesto svakog `<link>` ubaci smanjen CSS, sa `url()` putanjama prepisanim za tu stranu, a `pins.js`/`site.js` smanji na istom mestu (`<script src>` ostaje). Produkcija ne kompresuje CSS/JS, a HTML kompresuje, pa ovako ide manje bajtova i nema blokirajućeg CSS zahteva. JS se ne ubacuje u HTML: tada se izvršava u istom zadatku kao parsiranje, fontovi stižu kasno i prvi prikaz kasni ~2,5× (izmereno).
+- Build pada (i deploy se ne radi) ako na strani ne nađe tačno jedan `<link>` za svaki njen CSS iz `PAGES`, ako ostane `<link rel=stylesheet>` koji ne poznaje, ili ako nema po jedan `<script src>` za `pins.js`/`site.js`. Novi CSS/JS fajl dodaj u `build.mjs`.
 - Lokalna proba: kopija sajta, pa `npm ci --prefix .github/scripts` i `node .github/scripts/build.mjs <folder kopije>` (menja HTML i JS u tom folderu).
 - Avatari: `resources/employees/*-mini.webp` (192×240) za male krugove (trio, owner, `.av`), `*-tim.webp` samo za velike kartice tima. Sličice sajtova u čipovima: `resources/sajtovi/*-thumb.webp`. Nova fotografija člana: napravi obe veličine.
 - Teksture ispod prvog ekrana (sjaj, traka, metal, svila) se ne skidaju odmah: CSS ih zadaje tek uz klasu `.tx-on`, a nju `site.js` dodaje kad je element oko jedan ekran daleko. Do tada se vidi samo `--tint`. Tekstura za hero (tecno) ide odmah. Nova tekstura ispod prvog ekrana prati isto pravilo.
@@ -34,6 +34,15 @@ robots) uvek idu na `https://3f.solutions/`. Poddomeni `novica.trif.rs`, `bosko.
 - `llms.txt`: kratak opis firme za AI pretrage; usluge i linkovi u njemu prate sajt.
 - H1 na obe strane je kicker sa oblastima („Software · Design · Copywriting“), a slogan „Fast. Flexible. Fantastic.“ je `<p class="hero-title">`.
 - Telefon (+381 65 354 7340) i grad (Beograd) su u futeru i u JSON-LD obe strane, isti kao u Google Business Profile-u. Menjaju se zajedno.
+
+## Strana Radovi
+
+- `work/index.html` (engleski, `https://3f.solutions/work/`) i `sr/radovi/index.html` (srpski, `/sr/radovi/`): projekti tima. Isti markup, razlikuje se samo tekst; **menjaju se zajedno**. Putanje su relativne (`../`, odnosno `../../`). Početne linkuju na nju iz nav-a, menija i futera.
+- Stil je u `assets/css/radovi.css` (samo te dve strane, posle `site.css`). Na strani nema intro animacije; polje od pinova ostaje u vrhu i u kontaktu. `site.js` mora da radi i bez `.hero` i sa nav linkovima ka početnoj (`../#usluge`).
+- Uz svaki rad piše **ko je radio i u kojoj ulozi**. Radovi iz drugih firmi nose ime te firme (npr. „u timu Saga Beograd“, „u timu Xenon7“), jer je 3F registrovan 19.11.2026; u uvodu strane to piše. Novica je 14.12.2026. dozvolio da se javno imenuju svi klijenti sa strane (i Ministarstvo finansija Severne Makedonije, Suez Canal Bank, Gramian).
+- Klijente 3F-a (Triangl, Geoput) opisuj konsultantski (analiza, arhitektura, UI/UX), u skladu sa ugovorima.
+- Samo rad za stvarne klijente. Boškovi lični koncepti sa njegovog sajta (On Air, probne reklame za izmišljene igre) ne idu ovde. Slike: `resources/radovi/*.webp`, 960 px širine, iz njegovih studija slučaja.
+- Novi rad: `<article class="feat">` (izdvojeno) ili `<article class="card" data-oblast="softver|dizajn">` u obe strane; ažuriraj brojeve u filteru i „14 projekata“ u uvodu, i odeljak „Selected work“ u `llms.txt`. Rad bez slike dobija tipografsku naslovnu (`.typo` sa jednim brojem ili rečju). Copywriting nema filter dok Steva ne da radove.
 
 ## Specifikacije
 

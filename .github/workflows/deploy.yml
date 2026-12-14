@@ -25,7 +25,8 @@ jobs:
       - name: Cache bust CSS/JS
         run: |
           HASH=$(git rev-parse --short HEAD)
-          sed -i "s/?v=[^\"']*/?v=$HASH/g" *.html sr/*.html
+          # svi HTML fajlovi sajta (i strane u podfolderima, npr. work/ i sr/radovi/)
+          find . -name '*.html' -not -path './.git/*' -not -path './.github/*' -print0 | xargs -0 sed -i "s/?v=[^\"']*/?v=$HASH/g"
 
       # Posle cache-bust-a (sed ne sme da dira ubačen CSS). Ako build padne, deploy se ne radi.
       - name: Setup Node
@@ -33,7 +34,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Build (smanjen HTML i JS, CSS ubačen u index.html i sr/index.html)
+      - name: Build (smanjen HTML i JS, CSS ubačen u strane iz build.mjs)
         run: |
           npm ci --prefix .github/scripts --no-audit --no-fund
           node .github/scripts/build.mjs
@@ -54,7 +55,7 @@ jobs:
         run: |
           curl -sS -o /dev/null -w 'IndexNow: %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
             -H 'Content-Type: application/json; charset=utf-8' \
-            -d '{"host":"3f.solutions","key":"6f062c6af4d232e0b66f92204025d844","keyLocation":"https://3f.solutions/6f062c6af4d232e0b66f92204025d844.txt","urlList":["https://3f.solutions/","https://3f.solutions/sr/"]}'
+            -d '{"host":"3f.solutions","key":"6f062c6af4d232e0b66f92204025d844","keyLocation":"https://3f.solutions/6f062c6af4d232e0b66f92204025d844.txt","urlList":["https://3f.solutions/","https://3f.solutions/sr/","https://3f.solutions/work/","https://3f.solutions/sr/radovi/"]}'
 
       - name: Cleanup SSH Key
         if: always()

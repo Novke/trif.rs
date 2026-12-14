@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" class="no-intro">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        /* Isto pravilo kao na početnoj: posetioci iz Srbije dobijaju /sr/radovi/, zapamćen izbor jezika ima prednost. */
+        (function () {
+            try {
+                var p = localStorage.getItem('3f-lang');
+                if (p === 'en') return;
+                var sr = p === 'sr';
+                if (!sr) {
+                    var tz = '';
+                    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+                    var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+                    sr = tz === 'Europe/Belgrade' || /^sr\b/i.test(l);
+                }
+                if (sr) location.replace('../sr/radovi/' + location.hash);
+            } catch (e) {}
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Work: ministry, bank, university, billboards | 3F Solutions</title>
+    <meta name="description" content="3F team projects: a national budget system, an AI agent for a bank, a university platform, 50+ billboards in Belgrade and an award-winning AI startup.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#05090B">
+    <link rel="canonical" href="https://3f.solutions/work/">
+    <link rel="alternate" hreflang="en" href="https://3f.solutions/work/">
+    <link rel="alternate" hreflang="sr" href="https://3f.solutions/sr/radovi/">
+    <link rel="alternate" hreflang="x-default" href="https://3f.solutions/work/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="3F Solutions">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="sr_RS">
+    <meta property="og:url" content="https://3f.solutions/work/">
+    <meta property="og:title" content="Work | 3F Solutions">
+    <meta property="og:description" content="From a ministry of finance and a bank to a university and 50+ billboards across Belgrade.">
+    <meta property="og:image" content="https://3f.solutions/resources/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="../resources/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="../resources/icon-192.png">
+    <link rel="apple-touch-icon" href="../resources/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": "https://3f.solutions/work/#page",
+                "url": "https://3f.solutions/work/",
+                "name": "Work",
+                "inLanguage": "en",
+                "isPartOf": {"@id": "https://3f.solutions/#firma"},
+                "about": {"@id": "https://3f.solutions/#firma"}
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "3F Solutions", "item": "https://3f.solutions/"},
+                    {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://3f.solutions/work/"}
+                ]
+            }
+        ]
+    }
+    </script>
+    <link rel="preload" href="../assets/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/site.css?v=6">
+    <link rel="stylesheet" href="../assets/css/radovi.css?v=6">
+    <noscript><style>[data-reveal] { opacity: 1; transform: none; }</style></noscript>
+    <script defer src="https://analytics.trif.rs/script.js" data-website-id="2cc62b7f-2a5d-4f1c-9a40-31669267cfd6" data-domains="3f.solutions"></script>
+</head>
+<body>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span class="cursor-ring"><span class="cursor-label"></span></span><span class="cursor-dot"></span></div>
+
+    <header class="nav" id="nav">
+        <a class="nav-logo" href="../" aria-label="3F Solutions, home">
+            <svg viewBox="183.9 135 632.2 722.5" aria-hidden="true">
+                <path class="f f1" d="M493.4,397.4 L605.3,332.8 L480.3,260.6 L500.0,249.2 L704.2,367.1 L803.1,310.0 L500.0,135.0 L196.9,310.0 L295.8,367.1 L368.4,325.2Z"/>
+                <path class="f f2" d="M592.1,674.8 L717.2,602.6 L717.2,625.4 L513.0,743.3 L513.0,857.5 L816.1,682.5 L816.1,332.5 L717.2,389.6 L717.2,473.4 L592.1,545.6Z"/>
+                <path class="f f3" d="M302.5,492.4 L302.5,636.8 L282.8,625.4 L282.8,389.6 L183.9,332.5 L183.9,682.5 L487.0,857.5 L487.0,743.3 L414.4,701.4 L414.4,557.0Z"/>
+            </svg>
+            <span>3F Solutions</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="../#usluge"><span class="roll"><span>Services</span></span></a>
+            <a href="./" aria-current="page"><span class="roll"><span>Work</span></span></a>
+            <a href="../#tim"><span class="roll"><span>Team</span></span></a>
+            <a href="../#kako-radimo"><span class="roll"><span>How we work</span></span></a>
+            <a href="#kontakt"><span class="roll"><span>Contact</span></span></a>
+        </nav>
+        <a class="lang" href="../sr/radovi/" hreflang="sr" lang="sr-Latn" data-lang="sr" aria-label="Srpska verzija"><span class="roll"><span>SR</span></span></a>
+        <a class="btn btn-sm" href="#kontakt" data-magnetic><span class="roll"><span>Get in touch</span></span> <span class="arr">→</span></a>
+        <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </header>
+
+    <div class="menu" id="menu">
+        <a href="../#usluge">Services</a>
+        <a href="./" aria-current="page">Work</a>
+        <a href="../#tim">Team</a>
+        <a href="../#kako-radimo">How we work</a>
+        <a href="#kontakt">Contact</a>
+        <a class="menu-lang label" href="../sr/radovi/" hreflang="sr" lang="sr-Latn" data-lang="sr">Srpski</a>
+        <p class="label">Fast. Flexible. Fantastic.</p>
+    </div>
+
+    <main>
+        <section class="w-hero" id="top" data-field="logo" data-place="hero" data-dim=".55" data-dim-m=".7">
+            <p class="label" data-reveal>Work</p>
+            <h1 class="split" data-split>What we've worked on.</h1>
+            <p class="lead" data-reveal style="--d:.15s">From a <b>ministry of finance</b> and a <b>bank</b> to a <b>state university</b> and <b>50+ billboards across Belgrade</b>. Each project says who worked on it and in what role, because some of it was done before 3F, while we worked at other companies.</p>
+            <div class="w-count" data-reveal style="--d:.25s">
+                <span><b>14</b>projects on this page</span>
+                <span><b>50+</b>billboards across Belgrade</span>
+                <span><b>1st</b>place, POPRI international competition</span>
+            </div>
+        </section>
+
+        <section class="w-names" data-solid>
+            <div class="wrap">
+                <p class="label" data-reveal>Worked for and with</p>
+                <ul class="names" data-reveal>
+                    <li class="big">Ministry of Finance of North Macedonia</li>
+                    <li class="big">Suez Canal Bank</li>
+                    <li class="big">University of Novi Sad</li>
+                    <li class="big">LINK group</li>
+                    <li class="big">Telegraf</li>
+                    <li>micro1</li>
+                    <li>Triangl Education Centre</li>
+                    <li>Geoput</li>
+                    <li>Gramian Consultancy</li>
+                    <li>Faculty of Contemporary Arts</li>
+                    <li>Bright English</li>
+                    <li>Geosoft</li>
+                    <li>Ballies</li>
+                    <li>Wall Street Games</li>
+                    <li>Baby Boo</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="w-sec" id="izdvojeno" data-solid>
+            <div class="wrap">
+                <div class="w-sec-head">
+                    <div>
+                        <p class="label" data-reveal>Selected</p>
+                        <h2 class="h2 split" data-split>The biggest projects.</h2>
+                    </div>
+                </div>
+
+                <article class="feat" data-reveal>
+                    <div class="feat-vis">
+                        <div class="typo" aria-hidden="true">
+                            <span class="k">B2G · public sector</span>
+                            <span class="big tx tx-sjaj">National budget<small>planning and execution</small></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="feat-meta"><span class="label">Public sector</span></div>
+                        <h3>IFMIS: a national budget system</h3>
+                        <p class="client">Ministry of Finance of North Macedonia</p>
+                        <p class="txt">A large system that a country's money flows through: appropriations, commitments, accounting periods. Novica has been on the project since day one: backend design, database, automated tests, containers and delivery, in a team with business analysts, frontend developers and testers.</p>
+                        <ul class="facts">
+                            <li><b>Day one</b>from the start to production</li>
+                            <li><b>4 years</b>on the project, including production support</li>
+                        </ul>
+                        <div class="who"><span class="avs"><img src="../resources/employees/novica-mini.webp" alt="" loading="lazy"></span><span><b>Novica</b> · backend engineer, with Saga Belgrade (now GiveSense) · since 2022</span></div>
+                        <div class="tags"><span>Java</span><span>Spring Boot</span><span>MS SQL Server</span><span>Agile</span></div>
+                    </div>
+                </article>
+
+                <article class="feat" data-reveal>
+                    <div class="feat-vis">
+                        <div class="typo" aria-hidden="true">
+                            <span class="k">Banking · AI</span>
+                            <span class="big tx tx-traka">USD ⇄ EGP<small>an AI agent that negotiates the rate</small></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="feat-meta"><span class="label">Banking · AI</span></div>
+                        <h3>An AI agent for a bank's currency exchange</h3>
+                        <p class="client">Suez Canal Bank, Egypt</p>
+                        <p class="txt">A chatbot on the bank's website that exchanges US dollars and Egyptian pounds, in English and Arabic. It can start a transaction and negotiate the rate, but only within the limits of the customer's tier. Every rate is computed by code, never by the model. The whole backend and the path to production, with red-teaming of the AI before launch.</p>
+                        <ul class="facts">
+                            <li><b>4 tiers</b>of customers, each with its own limits</li>
+                            <li><b>2 languages</b>English and Arabic</li>
+                        </ul>
+                        <div class="who"><span class="avs"><img src="../resources/employees/novica-mini.webp" alt="" loading="lazy"></span><span><b>Novica</b> · AI and backend engineer, with Xenon7 · 2025</span></div>
+                        <div class="tags"><span>Python</span><span>OpenAI</span><span>MCP</span><span>Google Cloud</span></div>
+                    </div>
+                </article>
+
+                <article class="feat" data-reveal>
+                    <div class="feat-vis">
+                        <div class="typo" aria-hidden="true">
+                            <span class="k">Higher education</span>
+                            <span class="big tx tx-metal">106 students<small>in live lectures, from their phones</small></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="feat-meta"><span class="label">Higher education</span></div>
+                        <h3>A teaching platform and a new faculty website</h3>
+                        <p class="client">Faculty of Civil Engineering Subotica, University of Novi Sad</p>
+                        <p class="txt">Live lectures with questions on students' phones, a task bank that AI fills under the teacher's review, sign-in through the faculty's Moodle and an app for students. The faculty has used it in its courses since October 2026. Plus: a redesign of the official website and automated student-survey reports for the Quality Assurance Commission.</p>
+                        <ul class="facts">
+                            <li><b>600+</b>live answers from students</li>
+                            <li><b>223</b>tasks in the bank</li>
+                            <li><b>~300</b>pages on the new website</li>
+                        </ul>
+                        <div class="who"><span class="avs"><img src="../resources/employees/novica-mini.webp" alt="" loading="lazy"></span><span><b>Novica</b> · teaching assistant and Quality Assurance Commission member · since 2024</span></div>
+                        <div class="tags"><span>Spring Boot</span><span>Angular</span><span>WebSocket</span><span>Moodle</span></div>
+                    </div>
+                </article>
+
+                <article class="feat" data-reveal>
+                    <div class="feat-vis"><img src="../resources/radovi/live-on-the-streets.webp" alt="Pre-enrolment billboard for the Faculty of Contemporary Arts" loading="lazy" width="960" height="504"></div>
+                    <div>
+                        <div class="feat-meta"><span class="label">Campaigns · billboards</span></div>
+                        <h3>50+ billboards across Belgrade</h3>
+                        <p class="client">ITS, ITHS and FSU</p>
+                        <p class="txt">Three schools competing for the attention of teenagers and parents, a new campaign almost every month, and a driver gives a billboard three seconds. Each one was built like the first three seconds of a reel: one message, one image, one move. Every billboard shipped with an LED animation and a social set.</p>
+                        <ul class="facts">
+                            <li><b>50+</b>billboards in two years</li>
+                            <li><b>8×3 m</b>print, LED and social from one design</li>
+                        </ul>
+                        <div class="who"><span class="avs"><img src="../resources/employees/bosko-mini.webp?v=1" alt="" loading="lazy"></span><span><b>Boško</b> · concept, design and animation · 2024–2026</span></div>
+                        <div class="tags"><span>Motion</span><span>DOOH</span><span>Art direction</span></div>
+                    </div>
+                </article>
+
+                <article class="feat" data-reveal>
+                    <div class="feat-vis">
+                        <div class="typo" aria-hidden="true">
+                            <span class="k">AI startup · award</span>
+                            <span class="big tx tx-sjaj">&lt; 200 ms<small>from the door to the profile on a phone</small></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="feat-meta"><span class="label">AI startup</span></div>
+                        <h3>Face recognition for VIP customers</h3>
+                        <p class="client">Sila (bysila.ai)</p>
+                        <p class="txt">The system recognises a VIP customer at the shop door and sends their profile to a sales associate's phone. It stores only mathematical face embeddings, never photos, so it is GDPR-compliant. The same platform runs Events by Sila: a guest takes a selfie and gets every event photo they appear in.</p>
+                        <ul class="facts">
+                            <li><b>1st place</b>POPRI, international business model competition</li>
+                            <li><b>&lt; 200 ms</b>to recognition</li>
+                        </ul>
+                        <div class="who"><span class="avs"><img src="../resources/employees/novica-mini.webp" alt="" loading="lazy"></span><span><b>Novica</b> · co-founder and CTO · since 2025</span></div>
+                        <div class="tags"><span>Python</span><span>Computer vision</span><span>pgvector</span><span>AWS</span></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="w-sec" id="svi" data-solid>
+            <div class="wrap">
+                <div class="w-sec-head">
+                    <div>
+                        <p class="label" data-reveal>All work</p>
+                        <h2 class="h2 split" data-split>And more.</h2>
+                    </div>
+                    <div class="filter" role="group" aria-label="Area" data-reveal>
+                        <button type="button" data-filter="sve" aria-pressed="true">All<span>9</span></button>
+                        <button type="button" data-filter="softver" aria-pressed="false">Software<span>5</span></button>
+                        <button type="button" data-filter="dizajn" aria-pressed="false">Design<span>4</span></button>
+                    </div>
+                </div>
+
+                <div class="cards">
+                    <article class="card" data-oblast="softver">
+                        <div class="card-vis"><div class="typo" aria-hidden="true"><span class="k">Education · 3F</span><span class="big tx tx-traka">~300<small>pupils, video lessons</small></span></div></div>
+                        <div class="card-in">
+                            <span class="label">Education</span>
+                            <h3>An online learning platform</h3>
+                            <p class="client">Triangl Education Centre, Belgrade</p>
+                            <p class="txt">Analysis of the existing system, a phased proposal, architecture and UI/UX of a platform with protected video lessons. Boško handles design and lesson production.</p>
+                            <div class="who"><span class="avs"><img src="../resources/employees/novica-mini.webp" alt="" loading="lazy"><img src="../resources/employees/bosko-mini.webp?v=1" alt="" loading="lazy"></span><span><b>Novica + Boško</b> · 2026</span></div>
+                            <div class="tags"><span class="tag-3f">3F client</span><span>Architecture</span><span>UI/UX</span><span>Video</span></div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-oblast="softver">
+                        <div class="card-vis"><div class="typo" aria-hidden="true"><span class="k">Finance · 3F</span><span class="big tx tx-metal">2nd time<small>same client, new platform</small></span></div></div>
+                        <div class="card-in">
+                            <span class="label">Finance &amp; contracts</span>
+                            <h3>A business platform for finance and contracts</h3>
+                            <p class="client">Geoput d.o.o., Belgrade</p>
+                            <p class="txt">The company came back after its first app from 2021. Now one web platform for internal bookkeeping by sector and contract: the director sees everything, a sector director only their own sector. Analysis with the accountant and directors, architecture and a trial environment for the client.</p>
+                            <div class="who"><span class="avs"><img src="../resources/employees/novica-mini.webp" alt="" loading="lazy"></span><span><b>Novica</b> · 2021–22 and since 2026</span></div>
+                            <div class="tags"><span class="tag-3f">3F client</span><span>Architecture</span><span>Analysis</span></div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-oblast="dizajn">
+                        <div class="card-vis"><img src="../resources/radovi/fsu-2026.webp" alt="Exhibition posters for the Faculty of Contemporary Arts" loading="lazy" width="960" height="504"></div>
+                        <div class="card-in">
+                            <span class="label">Art direction</span>
+                            <h3>A year at an art school</h3>
+                            <p class="client">Faculty of Contemporary Arts, Belgrade</p>
+                            <p class="txt">Every enrolment deadline, course, exhibition and party needed a visual good enough to hang in the school's own gallery. One frame, and 80+ different pieces still read as one school.</p>
+                            <ul class="facts"><li><b>80+</b>projects in one academic year</li></ul>
+                            <div class="who"><span class="avs"><img src="../resources/employees/bosko-mini.webp?v=1" alt="" loading="lazy"></span><span><b>Boško</b> · art direction, design, motion · 2026</span></div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-oblast="softver">
+                        <div class="card-vis"><div class="typo" aria-hidden="true"><span class="k">Recruiting · AI</span><span class="big tx tx-sjaj">182,000<small>candidates in the system</small></span></div></div>
+                        <div class="card-in">
+                            <span class="label">Recruiting · AI</span>
+                            <h3>A recruiting platform in production</h3>
+                            <p class="client">Gramian Consultancy</p>
+                            <p class="txt">A system clients pay for: every candidate scored against the job in a way that never wrongly rejects, AI skill extraction from CVs and automated emails. Before picking a model, 11 AI models were compared blind on the same CVs.</p>
+                            <ul class="facts"><li><b>11</b>AI models compared</li></ul>
+                            <div class="who"><span class="avs"><img src="../resources/employees/novica-mini.webp" alt="" loading="lazy"></span><span><b>Novica</b> · solutions architect · 2025–2026</span></div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-oblast="dizajn">
+                        <div class="card-vis"><img src="../resources/radovi/series-at-scale.webp" alt="A post from the careers series for ITS" loading="lazy" width="960" height="504"></div>
+                        <div class="card-in">
+                            <span class="label">Social · Meta ads</span>
+                            <h3>330+ posts in one system</h3>
+                            <p class="client">ITS and ITHS, Belgrade</p>
+                            <p class="txt">Dozens of programmes, careers and deadlines, each with its own post, without the feed turning into a template graveyard. Eight series and Meta ads in four formats.</p>
+                            <ul class="facts"><li><b>330+</b>visuals in 8 series</li></ul>
+                            <div class="who"><span class="avs"><img src="../resources/employees/bosko-mini.webp?v=1" alt="" loading="lazy"></span><span><b>Boško</b> · art direction and design system · 2026</span></div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-oblast="softver">
+                        <div class="card-vis"><div class="typo" aria-hidden="true"><span class="k">Geodesy · patent</span><span class="big tx tx-traka">17/17<small>exact to 6 decimals</small></span></div></div>
+                        <div class="card-in">
+                            <span class="label">Engineering software</span>
+                            <h3>Software for adjusting survey measurements</h3>
+                            <p class="client">Geosoft d.o.o. and the Faculty of Civil Engineering Subotica</p>
+                            <p class="txt">A replacement for old Excel and VBA templates. The algorithm was reconstructed from the old code and proven on real, already solved projects. A patent application has been filed.</p>
+                            <div class="who"><span class="avs"><img src="../resources/employees/novica-mini.webp" alt="" loading="lazy"></span><span><b>Novica</b> · with faculty professors</span></div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-oblast="dizajn">
+                        <div class="card-vis"><img src="../resources/radovi/ballies.webp" alt="A character from the Ballies collection" loading="lazy" width="960" height="504"></div>
+                        <div class="card-in">
+                            <span class="label">Characters · Web3</span>
+                            <h3>A cast of characters for three years of campaigns</h3>
+                            <p class="client">Ballies, a Web3 sports platform</p>
+                            <p class="txt">One character drawn perfectly, personality in the details: 10 layers, 99 traits. The same cast carried launches, tournaments and seasons for three years.</p>
+                            <ul class="facts"><li><b>9,999</b>characters from one drawing</li></ul>
+                            <div class="who"><span class="avs"><img src="../resources/employees/bosko-mini.webp?v=1" alt="" loading="lazy"></span><span><b>Boško</b> · digital artist · 2023–2026</span></div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-oblast="softver">
+                        <div class="card-vis"><div class="typo" aria-hidden="true"><span class="k">EdTech · voice AI</span><span class="big tx tx-metal">By voice<small>live English conversation</small></span></div></div>
+                        <div class="card-in">
+                            <span class="label">Voice AI</span>
+                            <h3>An AI conversation partner for practising English</h3>
+                            <p class="client">Bright English</p>
+                            <p class="txt">Real-time voice conversation with interruptions, and a quiz built from the mistakes the learner makes. Five speech services were compared before choosing one, and the backend was fitted into their existing WordPress.</p>
+                            <div class="who"><span class="avs"><img src="../resources/employees/novica-mini.webp" alt="" loading="lazy"></span><span><b>Novica</b> · AI and backend</span></div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-oblast="dizajn">
+                        <div class="card-vis"><img src="../resources/radovi/baby-boo.webp" alt="Product stills for Baby Boo cosmetics" loading="lazy" width="960" height="504"></div>
+                        <div class="card-in">
+                            <span class="label">AI production</span>
+                            <h3>Product films without a studio</h3>
+                            <p class="client">Baby Boo, natural cosmetics</p>
+                            <p class="txt">Premium films and stills with no studio, crew or shoot day, and the jar has to look exactly like the one on the shelf. The friends on the labels brought to life as animation.</p>
+                            <ul class="facts"><li><b>0</b>studio days</li></ul>
+                            <div class="who"><span class="avs"><img src="../resources/employees/bosko-mini.webp?v=1" alt="" loading="lazy"></span><span><b>Boško</b> · AI production and animation · 2026</span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="kontakt" data-field="logo" data-place="contact" data-yaw=".05" data-dim-m=".3">
+            <div class="wrap">
+                <div class="contact-in">
+                    <p class="label" data-reveal>Contact</p>
+                    <h2 class="h2 split" data-split>Your project could be next.</h2>
+                    <p class="lead" data-reveal>Tell us in two sentences what you need. We'll get back to you to set up a short call and suggest how to get started.</p>
+                    <div data-reveal>
+                        <a class="btn" href="mailto:novicatrifkovic@gmail.com?subject=Inquiry%20for%203F%20Solutions" data-magnetic><span class="roll"><span>Send an inquiry</span></span> <span class="arr">→</span></a>
+                    </div>
+                    <ul class="direct" data-reveal>
+                        <li><a href="mailto:novicatrifkovic@gmail.com"><b>Novica</b><span>Software and web applications</span></a></li>
+                        <li><a href="mailto:boskokosic187@gmail.com"><b>Boško</b><span>Design, animation and video</span></a></li>
+                        <li><a href="mailto:stevanvelickovic21@gmail.com"><b>Steva</b><span>Copywriting and email</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="footer-mark" href="#top" aria-label="3F Solutions, back to top" data-reveal>
+            <svg viewBox="183.9 135 632.2 722.5" aria-hidden="true">
+                <path class="f f1" d="M493.4,397.4 L605.3,332.8 L480.3,260.6 L500.0,249.2 L704.2,367.1 L803.1,310.0 L500.0,135.0 L196.9,310.0 L295.8,367.1 L368.4,325.2Z"/>
+                <path class="f f2" d="M592.1,674.8 L717.2,602.6 L717.2,625.4 L513.0,743.3 L513.0,857.5 L816.1,682.5 L816.1,332.5 L717.2,389.6 L717.2,473.4 L592.1,545.6Z"/>
+                <path class="f f3" d="M302.5,492.4 L302.5,636.8 L282.8,625.4 L282.8,389.6 L183.9,332.5 L183.9,682.5 L487.0,857.5 L487.0,743.3 L414.4,701.4 L414.4,557.0Z"/>
+            </svg>
+            <span>3F Solutions</span>
+        </a>
+        <div class="footer-bar">
+            <span>© 2026 3F Solutions · Belgrade, Serbia · <a href="tel:+381653547340">+381 65 354 7340</a></span>
+            <span>Fast. Flexible. Fantastic.</span>
+            <nav aria-label="Links">
+                <a class="foot-lang" href="../sr/radovi/" hreflang="sr" lang="sr-Latn" data-lang="sr"><span class="roll"><span>Srpski</span></span></a>
+                <a href="https://novica.trif.rs" target="_blank" rel="noopener"><span class="roll"><span>novica.trif.rs</span></span></a>
+                <a href="https://bosko.trif.rs" target="_blank" rel="noopener"><span class="roll"><span>bosko.trif.rs</span></span></a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        /* filter oblasti na strani Radovi */
+        (function () {
+            var btns = document.querySelectorAll('[data-filter]'), cards = document.querySelectorAll('.card[data-oblast]');
+            btns.forEach(function (b) {
+                b.addEventListener('click', function () {
+                    var f = b.getAttribute('data-filter');
+                    btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+                    cards.forEach(function (c) { c.hidden = f !== 'sve' && c.getAttribute('data-oblast') !== f; });
+                });
+            });
+        })();
+    </script>
+    <script src="../assets/js/pins.js?v=6"></script>
+    <script src="../assets/js/site.js?v=6"></script>
+</body>
+</html>
