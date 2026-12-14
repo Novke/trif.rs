@@ -144,7 +144,8 @@
     var nav = $('#nav');
     var fieldEls = $$('[data-field]'), solids = $$('[data-solid]'), lights = $$('[data-light]');
     var navLinks = $$('.nav-links a');
-    var linkTargets = navLinks.map(function (a) { return $(a.getAttribute('href')); });
+    // na podstranama nav vodi na početnu ("../#usluge"), pa se prati samo sidro na istoj strani
+    var linkTargets = navLinks.map(function (a) { var h = a.getAttribute('href'); return h.charAt(0) === '#' ? $(h) : null; });
     var lastKey = '';
     function sections() {
         var vh = innerHeight, mid = vh * 0.5, mobile = innerWidth < 760;
@@ -237,7 +238,7 @@
     // prvo se izmere sva slova, pa se tek onda upisuju debljine (ranije je svako upisivanje teralo novi raspored strane)
     var heroEl = $('.hero'), chGoal = [], chSet = [];
     function lettersRead() {
-        if (!fine || reduced || !moved) return false;
+        if (!fine || reduced || !moved || !heroEl) return false;   // podstrane nemaju .hero
         var hr = heroEl.getBoundingClientRect();
         if (hr.bottom < 0) return false;
         for (var i = 0; i < chars.length; i++) {

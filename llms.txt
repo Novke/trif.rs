@@ -8,6 +8,13 @@
 - Design (led by Boško Kosić): UI/UX design, logo and branding, motion design and animation, video editing and color grading, social media visuals.
 - Copywriting (led by Steva): sales and e-commerce copy, email marketing sequences and newsletters, offer creation and pricing, revenue strategy (funnels, upsells).
 
+## Selected work
+
+Some of this was done before 3F, while team members worked at other companies; the work page says who did what and in which role.
+
+- Software (Novica): IFMIS, the national budget system of the Ministry of Finance of North Macedonia (backend, with Saga Belgrade); an AI currency-exchange agent for Suez Canal Bank (with Xenon7); a teaching platform and the new website of the Faculty of Civil Engineering Subotica, University of Novi Sad; Sila, a face-recognition startup that won 1st place at the POPRI international competition; a recruiting platform for Gramian Consultancy; an online learning platform for Triangl Education Centre; a finance and contracts platform for Geoput; geodetic adjustment software for Geosoft (patent application filed); a voice AI tutor for Bright English.
+- Design (Boško): 50+ billboards across Belgrade for ITS, ITHS and FSU; a year of art direction for the Faculty of Contemporary Arts (80+ projects); 330+ social posts for ITS and ITHS; the Ballies character collection (9,999 characters, three years of campaigns); AI product films for Baby Boo.
+
 ## Typical projects
 
 - Complete web application: UI/UX design, full-stack development, sales copy.
@@ -18,6 +25,8 @@
 
 - [Website (English)](https://3f.solutions/)
 - [Website (Serbian)](https://3f.solutions/sr/)
+- [Work (English)](https://3f.solutions/work/)
+- [Work (Serbian)](https://3f.solutions/sr/radovi/)
 - [LinkedIn](https://www.linkedin.com/company/solutionsby3f/)
 - [Novica Trifković](https://novica.trif.rs)
 - [Boško Kosić](https://bosko.trif.rs)
