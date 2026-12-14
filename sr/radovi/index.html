@@ -369,13 +369,30 @@
                     <p class="label" data-reveal>Kontakt</p>
                     <h2 class="h2 split" data-split>Sledeći projekat može biti vaš.</h2>
                     <p class="lead" data-reveal>Opišite u dve rečenice šta vam treba. Javljamo se da dogovorimo kratak poziv i predložimo kako da krenemo.</p>
-                    <div data-reveal>
-                        <a class="btn" href="mailto:novicatrifkovic@gmail.com?subject=Upit%20za%203F%20Solutions" data-magnetic><span class="roll"><span>Pošaljite upit</span></span> <span class="arr">→</span></a>
-                    </div>
+                    <form class="inq" data-reveal data-key="" data-mail="hello@3f.solutions" data-subject="Upit%20za%203F%20Solutions" data-sending="Šaljem…">
+                        <fieldset class="inq-need">
+                            <legend class="label">Šta vam treba?</legend>
+                            <label><input type="checkbox" name="need" value="Softver"><span>Softver</span></label>
+                            <label><input type="checkbox" name="need" value="Dizajn"><span>Dizajn</span></label>
+                            <label><input type="checkbox" name="need" value="Copywriting"><span>Copywriting</span></label>
+                        </fieldset>
+                        <div class="inq-row">
+                            <label class="inq-f"><span class="label">Ime</span><input name="name" autocomplete="name" required maxlength="120"></label>
+                            <label class="inq-f"><span class="label">Email</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+                        </div>
+                        <label class="inq-f"><span class="label">Vaša poruka</span><textarea name="message" rows="4" required maxlength="4000" placeholder="Dve-tri rečenice: šta vam treba i do kada."></textarea></label>
+                        <input class="inq-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <div class="inq-go">
+                            <button class="btn" type="submit" data-magnetic><span class="roll"><span>Pošaljite upit</span></span> <span class="arr">→</span></button>
+                            <p class="inq-err" role="alert" hidden>Slanje nije uspelo. Pišite nam direktno na <a href="mailto:hello@3f.solutions?subject=Upit%20za%203F%20Solutions">hello@3f.solutions</a>.</p>
+                        </div>
+                        <div class="inq-ok" role="status" tabindex="-1" hidden><b>Hvala, upit je poslat.</b><span>Javićemo vam se mejlom uskoro. Ako vam je lakše da razgovaramo, zakažite poziv ispod.</span></div>
+                    </form>
+                    <p class="inq-alt" data-reveal>Radije biste razgovarali? <a class="inq-cal" href="https://calendly.com/novicatrifkovic/15min" target="_blank" rel="noopener" data-cal>Zakažite poziv od 15 minuta <span class="arr">→</span></a> <span class="inq-or">ili pišite na <a href="mailto:hello@3f.solutions?subject=Upit%20za%203F%20Solutions">hello@3f.solutions</a></span></p>
                     <ul class="direct" data-reveal>
-                        <li><a href="mailto:novicatrifkovic@gmail.com"><b>Novica</b><span>Softver i web aplikacije</span></a></li>
-                        <li><a href="mailto:boskokosic187@gmail.com"><b>Boško</b><span>Dizajn, animacije i video</span></a></li>
-                        <li><a href="mailto:stevanvelickovic21@gmail.com"><b>Steva</b><span>Copywriting i email</span></a></li>
+                        <li><a href="mailto:novica@3f.solutions"><b>Novica</b><span>Softver i web aplikacije</span></a></li>
+                        <li><a href="mailto:bosko@3f.solutions"><b>Boško</b><span>Dizajn, animacije i video</span></a></li>
+                        <li><a href="mailto:steva@3f.solutions"><b>Steva</b><span>Copywriting i email</span></a></li>
                     </ul>
                 </div>
             </div>
