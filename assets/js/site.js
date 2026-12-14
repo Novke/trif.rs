@@ -361,7 +361,7 @@
             if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
             e.preventDefault();
             if (window.umami) umami.track('poziv');
-            var url = a.href + (a.href.indexOf('?') < 0 ? '?' : '&') + 'hide_gdpr_banner=1&primary_color=11cece';
+            var url = a.href + (a.href.indexOf('?') < 0 ? '?' : '&') + 'hide_gdpr_banner=1';
             if (inq) {
                 if (inq.elements.namedItem('name').value.trim()) url += '&name=' + encodeURIComponent(inq.elements.namedItem('name').value.trim());
                 if (inq.elements.email.validity.valid && inq.elements.email.value) url += '&email=' + encodeURIComponent(inq.elements.email.value.trim());
