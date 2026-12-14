@@ -718,6 +718,8 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 .inq-need input:focus-visible + span { outline: 2px solid var(--cyan-hi); outline-offset: 3px; }
 .inq-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .inq-f { display: grid; gap: 8px; }
+.inq-full { grid-column: 1 / -1; }
+.inq-f .label i { font-style: normal; font-weight: 500; letter-spacing: .08em; text-transform: none; opacity: .7; }
 .inq-f input, .inq-f textarea {
     width: 100%;
     font: inherit;

@@ -325,13 +325,13 @@
         var inqLabel = $('.roll > span', inqBtn), inqText = inqLabel.textContent;
         var inqMail = function (f) {
             location.href = 'mailto:' + inq.dataset.mail + '?subject=' + inq.dataset.subject +
-                '&body=' + encodeURIComponent(f.need + (f.need ? '\n\n' : '') + f.message + '\n\n' + f.name);
+                '&body=' + encodeURIComponent(f.need + (f.need ? '\n\n' : '') + f.message + '\n\n' + f.name + (f.company ? ', ' + f.company : ''));
         };
         inq.addEventListener('submit', function (e) {
             e.preventDefault();
             if ($('.inq-hp', inq).checked) return;
             var need = $$('input[name="need"]:checked', inq).map(function (c) { return c.value; }).join(', ');
-            var f = { name: inq.elements.namedItem('name').value.trim(), email: inq.elements.email.value.trim(), message: inq.elements.message.value.trim(), need: need };
+            var f = { name: inq.elements.namedItem('name').value.trim(), email: inq.elements.email.value.trim(), message: inq.elements.message.value.trim(), company: inq.elements.company.value.trim(), need: need };
             if (!inq.dataset.key) { inqMail(f); return; }
             inqErr.hidden = true;
             inqBtn.disabled = true;
@@ -341,9 +341,9 @@
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                 body: JSON.stringify({
                     access_key: inq.dataset.key,
-                    subject: 'Upit sa sajta' + (need ? ' (' + need + ')' : '') + ': ' + f.name,
+                    subject: 'Upit sa sajta' + (need ? ' (' + need + ')' : '') + ': ' + f.name + (f.company ? ', ' + f.company : ''),
                     from_name: '3f.solutions',
-                    name: f.name, email: f.email, need: need || '-', message: f.message,
+                    name: f.name, email: f.email, company: f.company || '-', need: need || '-', message: f.message,
                     page: location.href, botcheck: false
                 })
             }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || r.status); }); })
