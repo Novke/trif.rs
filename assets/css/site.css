@@ -703,6 +703,54 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 .contact .label { margin-bottom: 26px; }
 .contact .h2 { font-size: clamp(50px, 7vw, 120px); }
 .contact .lead { margin: 30px 0 40px; color: #b8c6c7; }
+/* upit: forma ide na Web3Forms (site.js), poziv na Calendly */
+.inq { display: grid; gap: 18px; max-width: 640px; }
+.inq [hidden] { display: none; }
+.contact .inq .label { margin-bottom: 0; }
+.inq fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.inq-need { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact .inq-need legend { float: left; width: 100%; margin-bottom: 12px; }
+.inq-need label { position: relative; cursor: pointer; }
+.inq-need input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.inq-need span { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; background: rgba(233, 241, 241, .06); border: 1px solid rgba(233, 241, 241, .14); font-size: 15px; font-weight: 550; transition: background .3s, border-color .3s, color .3s; }
+.inq-need label:hover span { border-color: var(--cyan); }
+.inq-need input:checked + span { background: var(--cyan); border-color: var(--cyan); color: var(--ink); }
+.inq-need input:focus-visible + span { outline: 2px solid var(--cyan-hi); outline-offset: 3px; }
+.inq-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.inq-f { display: grid; gap: 8px; }
+.inq-f input, .inq-f textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 17px;
+    color: var(--text);
+    background: rgba(10, 17, 20, .66);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: border-color .3s;
+}
+.inq-f textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+.inq-f input::placeholder, .inq-f textarea::placeholder { color: rgba(163, 179, 181, .6); }
+.inq-f input:hover, .inq-f textarea:hover { border-color: rgba(233, 241, 241, .24); }
+.inq-f input:focus, .inq-f textarea:focus { outline: none; border-color: var(--cyan); }
+.inq-hp { position: absolute; left: -9999px; }
+.inq-go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 6px; }
+.inq-go .btn[disabled] { opacity: .6; cursor: progress; }
+.inq-err { margin: 0; font-size: 15px; color: #ff8fa8; }
+.inq-err a, .inq-alt a { color: var(--text); background: linear-gradient(var(--cyan), var(--cyan)) 0 100% / 100% 1px no-repeat; transition: color .3s; }
+.inq-err a:hover, .inq-alt a:hover { color: var(--cyan-hi); }
+.inq-ok { display: grid; gap: 6px; padding: 22px 24px; border-radius: 20px; background: rgba(10, 17, 20, .66); border: 1px solid var(--cyan); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.inq-ok:focus { outline: none; }
+.inq-ok b { font-size: 20px; }
+.inq-ok span { color: var(--muted); }
+.inq.is-sent > :not(.inq-ok) { display: none; }
+.inq-alt { margin: 28px 0 0; font-size: 16px; color: var(--muted); }
+.inq-alt .inq-cal { font-weight: 600; }
+.inq-alt .arr { display: inline-block; transition: transform .5s var(--ease); }
+.inq-alt .inq-cal:hover .arr { transform: translateX(4px); }
+.inq-or { display: block; margin-top: 6px; font-size: 14.5px; }
 .mail-big {
     display: inline-flex;
     align-items: center;
@@ -813,6 +861,7 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
     .node b { margin-top: 6px; }
     .contact { align-items: flex-start; padding-top: 14vh; padding-bottom: 44vh; }
     .direct { grid-template-columns: 1fr; }
+    .inq-row { grid-template-columns: 1fr; }
     .footer-bar { flex-direction: column; gap: 10px; }
 }
 
