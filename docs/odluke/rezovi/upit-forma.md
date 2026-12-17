@@ -5,7 +5,7 @@
 - Težina: teška
 - Izabrano: forma šalje ime, mejl, firmu, oblast i poruku servisu Web3Forms (besplatan plan, nalog hello@3f.solutions), koji ih šalje mejlom na hello@
 - Odbačeno: sopstveni backend (sajt je statičan, produkcija se odavde ne menja); samo `mailto` (na računaru bez mejl programa klik ne radi ništa)
-- Ako je pogrešno: menja se jedna `fetch` adresa u `site.js` i `data-key` na četiri strane
+- Ako je pogrešno: menjaju se adresa i ključ u `site.js`
 - Potvrđuje: Novica
 - Stanje: važi
 - Odlučio: Novica, 2026-12-14 („može forma“, „napravi web3forms ključ“, „možeš dalje sam?“)
@@ -46,7 +46,7 @@
 ## 5. Ključ forme je javan i nije vezan za domen
 - Vrsta: ostalo
 - Težina: srednja
-- Izabrano: ključ stoji u HTML-u; protiv botova samo honeypot polje i osnovna zaštita Web3Forms-a, bez CAPTCHA
+- Izabrano: ključ stoji u `site.js` i vidi se u pregledaču; protiv botova samo honeypot polje i osnovna zaštita Web3Forms-a, bez CAPTCHA
 - Odbačeno: ograničenje na domen (samo Pro plan); CAPTCHA (dodaje treću stranu i trenje za posetioca)
 - Ako je pogrešno: neko može da troši mesečni limit od 250 upita; tada se uključuje CAPTCHA u nalogu ili menja ključ
 - Potvrđuje: agent
@@ -72,7 +72,7 @@
 
 ## 8. Bez ključa ili kad slanje padne, nudi se mejl
 - Težina: laka
-- Izabrano: bez `data-key` dugme otvara `mailto` na hello@; kad servis vrati grešku, ispod dugmeta se pokaže adresa hello@
+- Izabrano: bez ključa (`INQ_KEY` prazan) dugme otvara `mailto` na hello@; kad servis vrati grešku, ispod dugmeta se pokaže adresa hello@
 - Potvrđuje: agent
 - Stanje: važi
 
