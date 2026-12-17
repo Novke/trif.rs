@@ -50,7 +50,7 @@ Svaka strana ima ovaj sadržaj, redom:
 4. **Primeri:** 1–3 kartice iz liste primera radova (deo 2). Dok primera nema, ovaj blok se ne prikazuje (ne praviti lažne).
 5. **Česta pitanja:** 3–5 pitanja koja klijent stvarno postavlja (koliko traje, šta mi treba od vas, ko održava posle, da li radite i za strance), sa kratkim odgovorima.
    **Ne pisati cene ni rokove** bez Novice: on ih određuje (skill `procena-posla`).
-6. **Poziv na upit**, isti kao `#kontakt` na početnoj: dugme ka mejlu, sa naslovom poruke koji kaže uslugu (npr. `subject=Upit: web aplikacija`), plus telefon.
+6. **Poziv na upit**, isti kao `#kontakt` na početnoj: ista forma za upit (`.inq`), sa unapred označenim čipom oblasti te usluge, i link za poziv preko Calendly-ja; ispod telefon.
 7. **Linkovi ka druge dve-tri srodne usluge** (unutrašnje povezivanje).
 
 Obim: 400–800 reči po strani. Tekst je jedinstven za svaku stranu i za svaki jezik; nikad prevod reč po reč niti isti
@@ -115,7 +115,7 @@ pasusi na više strana. Ton prati početnu: kratko, konkretno, bez „vrhunski k
 
 Agent piše nacrt oba jezika. Copywriting je Stevina oblast: kad je nacrt gotov, Novica ga šalje Stevi na doradu, i to se
 radi pre merge-a. Na PR-u neka stoji šta je Steva pregledao, a šta nije. Telefon, mejl i grad su isti kao na početnoj:
-+381 65 354 7340, novicatrifkovic@gmail.com, Beograd. Cene i rokovi se ne pišu bez Novice.
++381 65 354 7340, hello@3f.solutions, Beograd. Cene i rokovi se ne pišu bez Novice.
 
 ## Gotovo je kad
 

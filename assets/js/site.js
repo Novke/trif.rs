@@ -100,6 +100,7 @@
         addEventListener('wheel', function (e) {
             if (e.ctrlKey || lock || html.classList.contains('menu-open')) return;
             if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+            if (e.target.closest && e.target.closest('textarea, .calendly-overlay')) return;
             e.preventDefault();
             var d = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
             if (!sm.active) sm.y = scrollY;
@@ -315,6 +316,72 @@
             b.style.transform = 'translate(' + (x * 0.28).toFixed(1) + 'px,' + (y * 0.38).toFixed(1) + 'px)';
         });
         b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+
+    /* ---------- upit: forma šalje na Web3Forms, poziv otvara Calendly ---------- */
+    var INQ_KEY = 'abd2c9b1-6cf8-4d55-8832-5f107fb0048d'; /* Web3Forms, nalog hello@3f.solutions; javan ključ */
+    var inq = $('.inq');
+    if (inq) {
+        var inqBtn = $('button[type="submit"]', inq), inqErr = $('.inq-err', inq), inqOk = $('.inq-ok', inq);
+        var inqLabel = $('.roll > span', inqBtn), inqText = inqLabel.textContent;
+        var inqMail = function (f) {
+            location.href = 'mailto:' + inq.dataset.mail + '?subject=' + inq.dataset.subject +
+                '&body=' + encodeURIComponent(f.need + (f.need ? '\n\n' : '') + f.message + '\n\n' + f.name + (f.company ? ', ' + f.company : ''));
+        };
+        inq.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if ($('.inq-hp', inq).checked) return;
+            var need = $$('input[name="need"]:checked', inq).map(function (c) { return c.value; }).join(', ');
+            var f = { name: inq.elements.namedItem('name').value.trim(), email: inq.elements.email.value.trim(), message: inq.elements.message.value.trim(), company: inq.elements.company.value.trim(), need: need };
+            if (!INQ_KEY) { inqMail(f); return; }
+            inqErr.hidden = true;
+            inqBtn.disabled = true;
+            inqLabel.textContent = inq.dataset.sending;
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                    access_key: INQ_KEY,
+                    subject: 'Upit sa sajta' + (need ? ' (' + need + ')' : '') + ': ' + f.name + (f.company ? ', ' + f.company : ''),
+                    from_name: '3f.solutions',
+                    name: f.name, email: f.email, company: f.company || '-', need: need || '-', message: f.message,
+                    page: location.href, botcheck: false
+                })
+            }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || r.status); }); })
+              .then(function () {
+                  inq.classList.add('is-sent');
+                  inqOk.hidden = false;
+                  inqOk.focus({ preventScroll: true });
+                  var okTop = inqOk.getBoundingClientRect().top;
+                  if (okTop < 100 || okTop > innerHeight - 160) scrollToY(okTop + scrollY - innerHeight * 0.3);
+                  if (window.umami) umami.track('upit');
+              })
+              .catch(function () { inqErr.hidden = false; })
+              .then(function () { inqBtn.disabled = false; inqLabel.textContent = inqText; });
+        });
+    }
+    $$('[data-cal]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+            e.preventDefault();
+            if (window.umami) umami.track('poziv');
+            var url = a.href, sep = a.href.indexOf('?') < 0 ? '?' : '&';
+            if (inq) {
+                if (inq.elements.namedItem('name').value.trim()) { url += sep + 'name=' + encodeURIComponent(inq.elements.namedItem('name').value.trim()); sep = '&'; }
+                if (inq.elements.email.validity.valid && inq.elements.email.value) url += sep + 'email=' + encodeURIComponent(inq.elements.email.value.trim());
+            }
+            var open = function () { Calendly.initPopupWidget({ url: url }); };
+            if (window.Calendly) return open();
+            var css = document.createElement('link');
+            css.rel = 'stylesheet';
+            css.href = 'https://assets.calendly.com/assets/external/widget.css';
+            document.head.appendChild(css);
+            var js = document.createElement('script');
+            js.src = 'https://assets.calendly.com/assets/external/widget.js';
+            js.onload = open;
+            js.onerror = function () { window.open(a.href, '_blank', 'noopener'); };
+            document.head.appendChild(js);
+        });
     });
 
     /* ---------- tim ---------- */

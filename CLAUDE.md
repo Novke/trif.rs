@@ -44,6 +44,13 @@ robots) uvek idu na `https://3f.solutions/`. Poddomeni `novica.trif.rs`, `bosko.
 - Samo rad za stvarne klijente. Boškovi lični koncepti sa njegovog sajta (On Air, probne reklame za izmišljene igre) ne idu ovde. Slike: `resources/radovi/*.webp`, 960 px širine, iz njegovih studija slučaja.
 - Novi rad: `<article class="feat">` (izdvojeno) ili `<article class="card" data-oblast="softver|dizajn">` u obe strane; ažuriraj brojeve u filteru i „14 projekata“ u uvodu, i odeljak „Selected work“ u `llms.txt`. Rad bez slike dobija tipografsku naslovnu (`.typo` sa jednim brojem ili rečju). Copywriting nema filter dok Steva ne da radove.
 
+## Kontakt (forma, poziv, mejlovi)
+
+- Kontakt sekcija (`#kontakt`) je ista na četiri strane: `index.html`, `sr/index.html`, `work/index.html`, `sr/radovi/index.html`. Izmena forme ide u sve četiri.
+- Forma `.inq` šalje upit na Web3Forms (`site.js`, bez backenda; nalog `hello@3f.solutions`, besplatno 250 upita mesečno, upiti stižu na `hello@`); ključ je jednom, u `INQ_KEY` na vrhu dela za upit u `site.js` (javan, nije tajna). Web3Forms odbija zahteve sa serverskih IP adresa (i headless pregledač sa novica-dev): pravu probu slanja raditi iz pravog pregledača (`/proba-chrome`), a u headless testu presresti `api.web3forms.com`. Bez ključa dugme otvara `mailto` na `data-mail`. Čipovi oblasti šalju isti ključ na oba jezika (`softver`, `dizajn`, `copywriting`, kao `data-oblast` na strani Radovi). Ispod dugmeta stoji rečenica ko dostavlja formu i čemu služe podaci.
+- „Zakažite poziv“ otvara Calendly `https://calendly.com/novicatrifkovic/15min` u prozoru preko sajta; skripta se učitava tek na klik. Ne dodavati `primary_color` (na besplatnom planu daje grešku) ni `hide_gdpr_banner` (Calendly sam traži pristanak na kolačiće; sajt nema svoj baner).
+- Adrese na sajtu su na domenu: `hello@` (kontakt, JSON-LD, `llms.txt`), `novica@`, `bosko@`, `steva@`. Porkbun ih besplatno prosleđuje na lične adrese (do 20 adresa po domenu, bez catch-all); `hello@` prima Novica. Menja se u Porkbun nalogu, ne ovde.
+
 ## Specifikacije
 
 `docs/` se ne objavljuje (isključen u `deploy.yml`). `docs/specs/2026-12-07-strane-usluga.md`: strane usluga i primeri radova (sledeći SEO korak).
