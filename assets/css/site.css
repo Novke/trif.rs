@@ -743,6 +743,7 @@ a:hover > .roll > span, a:focus-visible > .roll > span { transform: translateY(-
 .inq-err { margin: 0; font-size: 15px; color: #ff8fa8; }
 .inq-err a, .inq-alt a { color: var(--text); background: linear-gradient(var(--cyan), var(--cyan)) 0 100% / 100% 1px no-repeat; transition: color .3s; }
 .inq-err a:hover, .inq-alt a:hover { color: var(--cyan-hi); }
+.inq-note { margin: 0; font-size: 13.5px; color: var(--muted); }
 .inq-ok { display: grid; gap: 6px; padding: 22px 24px; border-radius: 20px; background: rgba(10, 17, 20, .66); border: 1px solid var(--cyan); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .inq-ok:focus { outline: none; }
 .inq-ok b { font-size: 20px; }

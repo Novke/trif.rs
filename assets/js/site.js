@@ -319,6 +319,7 @@
     });
 
     /* ---------- upit: forma šalje na Web3Forms, poziv otvara Calendly ---------- */
+    var INQ_KEY = 'abd2c9b1-6cf8-4d55-8832-5f107fb0048d'; /* Web3Forms, nalog hello@3f.solutions; javan ključ */
     var inq = $('.inq');
     if (inq) {
         var inqBtn = $('button[type="submit"]', inq), inqErr = $('.inq-err', inq), inqOk = $('.inq-ok', inq);
@@ -332,7 +333,7 @@
             if ($('.inq-hp', inq).checked) return;
             var need = $$('input[name="need"]:checked', inq).map(function (c) { return c.value; }).join(', ');
             var f = { name: inq.elements.namedItem('name').value.trim(), email: inq.elements.email.value.trim(), message: inq.elements.message.value.trim(), company: inq.elements.company.value.trim(), need: need };
-            if (!inq.dataset.key) { inqMail(f); return; }
+            if (!INQ_KEY) { inqMail(f); return; }
             inqErr.hidden = true;
             inqBtn.disabled = true;
             inqLabel.textContent = inq.dataset.sending;
@@ -340,7 +341,7 @@
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                 body: JSON.stringify({
-                    access_key: inq.dataset.key,
+                    access_key: INQ_KEY,
                     subject: 'Upit sa sajta' + (need ? ' (' + need + ')' : '') + ': ' + f.name + (f.company ? ', ' + f.company : ''),
                     from_name: '3f.solutions',
                     name: f.name, email: f.email, company: f.company || '-', need: need || '-', message: f.message,
@@ -364,10 +365,10 @@
             if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
             e.preventDefault();
             if (window.umami) umami.track('poziv');
-            var url = a.href + (a.href.indexOf('?') < 0 ? '?' : '&') + 'hide_gdpr_banner=1';
+            var url = a.href, sep = a.href.indexOf('?') < 0 ? '?' : '&';
             if (inq) {
-                if (inq.elements.namedItem('name').value.trim()) url += '&name=' + encodeURIComponent(inq.elements.namedItem('name').value.trim());
-                if (inq.elements.email.validity.valid && inq.elements.email.value) url += '&email=' + encodeURIComponent(inq.elements.email.value.trim());
+                if (inq.elements.namedItem('name').value.trim()) { url += sep + 'name=' + encodeURIComponent(inq.elements.namedItem('name').value.trim()); sep = '&'; }
+                if (inq.elements.email.validity.valid && inq.elements.email.value) url += sep + 'email=' + encodeURIComponent(inq.elements.email.value.trim());
             }
             var open = function () { Calendly.initPopupWidget({ url: url }); };
             if (window.Calendly) return open();
